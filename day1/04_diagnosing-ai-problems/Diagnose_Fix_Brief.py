@@ -67,7 +67,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # The base model. It is plenty capable — every failure in this system is
 # structural, not a model-capability ceiling. Swapping in a bigger model costs
 # more and does NOT move RESOLVED. That's the whole point of the exercise.
-MODEL = _model("claude-sonnet-5")
+MODEL = _model("claude-sonnet-5-5")
 
 # $ per 1M tokens (input, output). Used to price each run so the cost lever is visible.
 # Rates: platform.claude.com/docs/en/about-claude/pricing — add a line for any model not listed.
@@ -78,6 +78,9 @@ PRICING = {
     "claude-opus-4-7":   (5.00, 25.00),
     "claude-opus-4-6":   (5.00, 25.00),
     "claude-sonnet-5":   (3.00, 15.00),
+    "claude-sonnet-5-5": (3.00, 15.00),   # added for the IBM gateway; same rates assumed
+    "claude-haiku-5-5":  (1.00, 5.00),    # added for the IBM gateway; same rates assumed
+    "claude-advantage-assist": (3.00, 15.00),  # added for the IBM gateway; rates assumed
     "claude-haiku-4-5":  (1.00, 5.00),
 }
 
@@ -585,7 +588,7 @@ def cost_of(usage, model):
               f"claude-sonnet-5 rates and will be wrong for this model.\n"
               f"  [pricing] Add its rates to PRICING in Diagnose_Fix_Brief.py from "
               f"https://platform.claude.com/docs/en/about-claude/pricing\n", flush=True)
-    in_rate, out_rate = PRICING.get(model, PRICING["claude-sonnet-5"])
+    in_rate, out_rate = PRICING.get(model, PRICING["claude-sonnet-5-5"])
     return (
         usage["input_tokens"] / 1e6 * in_rate
         + usage["output_tokens"] / 1e6 * out_rate
@@ -912,7 +915,7 @@ if __name__ == "__main__":
     if _issue:
         _head, _body = _issue
         raise SystemExit(f"❌ {_head}\n   " + _body.replace("\n", "\n   "))
-    _probe_model = _model("claude-haiku-4-5")
+    _probe_model = _model("claude-haiku-5-5")
     try:
         client.messages.create(model=_probe_model, max_tokens=5,
                                messages=[{"role": "user", "content": "Reply with: ready"}])
