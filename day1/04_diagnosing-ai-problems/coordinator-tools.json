@@ -1,64 +1,8 @@
 {
   "tools": [
     {
-      "name": "get_customer",
-      "description": "Get customer information",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "id": {"type": "string"}
-        },
-        "required": ["id"]
-      }
-    },
-    {
-      "name": "fetch_customer_details",
-      "description": "Fetches customer details",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "customer_id": {"type": "string"}
-        },
-        "required": ["customer_id"]
-      }
-    },
-    {
-      "name": "fetch_customer_v2_databricks",
-      "description": "Queries the Databricks warehouse. v2 endpoint, use this not the old one.",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "customer_id": {"type": "string"},
-          "lookback_days": {"type": "integer"}
-        },
-        "required": ["customer_id"]
-      }
-    },
-    {
-      "name": "lookup_customer_info",
-      "description": "Look up customer info by ID or email",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "identifier": {"type": "string"}
-        },
-        "required": ["identifier"]
-      }
-    },
-    {
-      "name": "customer_data_retrieval",
-      "description": "Retrieves customer data.",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "cust": {"type": "string"}
-        },
-        "required": ["cust"]
-      }
-    },
-    {
       "name": "get_ticket",
-      "description": "Gets a ticket",
+      "description": "Returns the full record for one support ticket, given its ticket_id.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -68,8 +12,31 @@
       }
     },
     {
+      "name": "lookup_customer_info",
+      "description": "Returns a customer's ID, name and plan tier. Accepts a customer ID or an email address as identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "identifier": {"type": "string"}
+        },
+        "required": ["identifier"]
+      }
+    },
+    {
+      "name": "check_entitlements",
+      "description": "Returns the features and limits included in a customer's plan.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {"type": "string"},
+          "feature": {"type": "string"}
+        },
+        "required": ["customer_id"]
+      }
+    },
+    {
       "name": "search_prior_tickets",
-      "description": "Searches tickets",
+      "description": "Searches a customer's earlier support tickets for a query and returns up to limit matches.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -81,66 +48,8 @@
       }
     },
     {
-      "name": "helper",
-      "description": "General helper function",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "action": {"type": "string"},
-          "params": {"type": "object"}
-        },
-        "required": ["action"]
-      }
-    },
-    {
-      "name": "process",
-      "description": "Process a request",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "input": {"type": "string"}
-        },
-        "required": ["input"]
-      }
-    },
-    {
-      "name": "check_entitlements",
-      "description": "Takes a customer_id and returns entitlements",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "customer_id": {"type": "string"},
-          "feature": {"type": "string"}
-        },
-        "required": ["customer_id"]
-      }
-    },
-    {
-      "name": "get_data",
-      "description": "Gets data",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "type": {"type": "string"},
-          "id": {"type": "string"}
-        },
-        "required": ["type", "id"]
-      }
-    },
-    {
-      "name": "tool_3_v2",
-      "description": "Updated version of tool_3. Use this instead of tool_3.",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "q": {"type": "string"}
-        },
-        "required": ["q"]
-      }
-    },
-    {
       "name": "check_system_status",
-      "description": "System status check",
+      "description": "Returns the operational status of one Meridian system (api, dashboard, webhooks or sso), or of all of them with 'all'.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -151,7 +60,7 @@
     },
     {
       "name": "spawn_specialist",
-      "description": "Spawns a specialist agent for the given category.",
+      "description": "Hands the ticket to a specialist agent for one category: billing, technical or account. Call once for each category that has a problem in the ticket.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,7 +75,7 @@
     },
     {
       "name": "write_response",
-      "description": "Writes the response.",
+      "description": "Sends the customer-facing reply for a ticket and sets its resolution status: resolved, escalated or needs_info.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -179,7 +88,7 @@
     },
     {
       "name": "escalate_to_human",
-      "description": "Escalates to a human.",
+      "description": "Hands the ticket to a human reviewer, with a reason and a summary for them.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -188,17 +97,6 @@
           "summary_for_human": {"type": "string"}
         },
         "required": ["ticket_id", "reason", "summary_for_human"]
-      }
-    },
-    {
-      "name": "validate",
-      "description": "Validates",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "data": {"type": "string"}
-        },
-        "required": ["data"]
       }
     }
   ]
