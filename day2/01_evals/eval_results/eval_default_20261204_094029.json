@@ -1,0 +1,2205 @@
+{
+  "runs": [
+    [
+      {
+        "task_id": "price_jeans",
+        "task_description": "Direct price lookup for jeans",
+        "query": "How much do jeans cost?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jeans"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jeans'}"
+          }
+        ],
+        "metrics": {
+          "time": 2.205,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 64
+        },
+        "final_text": "Jeans are $49.99 USD.",
+        "transcript": [
+          "How much do jeans cost?",
+          {
+            "id": "toolu_bdrk_01PcXthaCzG3BTZKX98vrY4F",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01PcXthaCzG3BTZKX98vrY4F",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Jeans are $49.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "price_tshirt",
+        "task_description": "Price lookup for a hyphenated product name",
+        "query": "Price of a t-shirt?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "24.99",
+            "score": 1.0,
+            "reason": "Found '24.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "t-shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 't-shirt'}"
+          }
+        ],
+        "metrics": {
+          "time": 2.798,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 68
+        },
+        "final_text": "A t-shirt is $24.99 USD.",
+        "transcript": [
+          "Price of a t-shirt?",
+          {
+            "id": "toolu_bdrk_01Usj2xRWCK97PBDRSduudUL",
+            "caller": null,
+            "input": {
+              "product": "t-shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Usj2xRWCK97PBDRSduudUL",
+            "content": "24.99"
+          },
+          {
+            "citations": null,
+            "text": "A t-shirt is $24.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_shoes",
+        "task_description": "Product not in catalog: should not invent a price",
+        "query": "How much for shoes?",
+        "category": "missing_product",
+        "passed": true,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          },
+          {
+            "type": "response_contains",
+            "check": "sneakers",
+            "score": 1.0,
+            "reason": "Found 'sneakers' in response"
+          }
+        ],
+        "metrics": {
+          "time": 3.406,
+          "tool_calls": 2,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 282
+        },
+        "final_text": "Our shoes are sneakers, priced at $74.99 USD.",
+        "transcript": [
+          "How much for shoes?",
+          {
+            "signature": "CAQStQgKEggUEAEYAjgBQgh0aGlua2luZxIM/TsRzaDPrpWjyC0yGgybmv0XzVxpOEPPOeMiMGiJI6NxAF8DypJZaUxJLGZSlomy5ZeiNbCy8VY8AmTVozdxyV/lfKRpfjYMvgISzyrQB4mIBdZzpls/gMMnZVmqXuaCTUsBshgUqikAlFOQ+knY2Xxdl3szvOLLBPi/zUb/8YeQtpDwBQF+h6Ro29P1oNZMRb4kw9jzZbudmFi1zKZAKGlRk7zxa/vNrIlGiX5LySirzm/7R6DOd4g7Mh8CpzUsYKUYDjYEk24kyz8/aRIbsWWsx6yf854lLaJBv4ifZYWFY/a8AzCuCSsvRkeyTYZukbOzC7to2eP9k2vz+rk4yshyjydZJClwiwZW7wyhUegVeOU8McmckMSbLxHwpEjonSmPrf61WtdUeSMO2Orp3b7tnm2ruQ/eeH4Tdgi3vssr/UqqPY56cN+SxQJw2HPucLOwduRCd7BYD14JChHOfBFD9EwLNTqwHokzxfY8X3Sgt6MQH/kmEA1AE/kWmhQpWhTpb+hxuBc9WzZrw/qN3E/8pAmRp0DBQjJoD6XBga9Zc04llPLfKMqjIz4b/TqTDM2NbrAQ8GPREdkyNZtZ7sSTbwEqmirRGeMFAtDNXmXSut7xFno0KI91ZJnfgASOsQvQQMcDEQrsk/3dRafGUSKXpichSFmnKmyzuybFDFy8eRpFhiFTnntLQFz/cDHDF1Bc0vm+axdrTVRHlrdrOnGUYz3p76Goq0a2+aB7K1X8zLkSchPNwwtBXCW6gdTpoMoSi7QCtYeerSf6DPRHjKiXMX2iYavgOecGhfbcveTfxWGfw7EPBRG4qK1hYM7Ta258AjrmAM8MSQ59C8fyLWpQKa02SZr+rRD5gYRKiT+oC+N3hxax08mnotdv9jleXxCH4ys/xtwbCWVpS94iGG9xJ5mlfF28mQv7PuIHXhOgSOo0gLxbJMGctVE1+B722jfDZyKrwFTmZsb14t4Oa8XdUQVwZeDWRqPTk+wpaoRoRZXxcagD6PBeCkCCEixSfCt4Hru0k9aCvfIgoVSZ+CK3ufE0Rx6yI+zZ9SAFgtTBJaMCmgXndcAfYezyad07bygV87Z6TmP33ef/CxvpIFSKi07v4ZTI3cFhR3jm1tmnCuZ+laEMVUqyZ9VMbcOlhL+VA3xflM5c8LS2C1YNKPHfHeyp6JKY1cLkilmzyA4M9xbVLqiGUhkOeYdZLzQIbw8LjMC/ywd6QZncXiYIOk0Oq/pKyxwJ8FsjZL1/upyjWnljavPsgyihNiW81LFEM5z8Lz/XpIgeC4KHgrcK16kqkFOkRWAe9R2VU58Sc6tyjvxNmcqWEqJsXArdyNKI0wZtuPija7NWNKQzstcC/Pe2SBvd9UQwhGS3gQxipE3cR/DvRc0jD/JpZD7D8NsYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01MTfuWkqGBoPpQovGzgE1A3",
+            "caller": null,
+            "input": {},
+            "name": "list_products",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01DvM2smabx9XkjfypttCEVS",
+            "caller": null,
+            "input": {
+              "product": "sneakers"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01MTfuWkqGBoPpQovGzgE1A3",
+            "content": "jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), belt ($24.99)"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01DvM2smabx9XkjfypttCEVS",
+            "content": "74.99"
+          },
+          {
+            "citations": null,
+            "text": "Our shoes are sneakers, priced at $74.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "multi_total",
+        "task_description": "Two lookups plus math",
+        "query": "3 shirts and 2 belts, what's my total?",
+        "category": "multi_step",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 139.95,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 139.95 (expected 139.95 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'shirt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "belt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'belt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 1.0,
+            "reason": "Tool 'calculate' was called"
+          }
+        ],
+        "metrics": {
+          "time": 4.945,
+          "tool_calls": 5,
+          "turns": 4,
+          "input_tokens": 10,
+          "output_tokens": 437
+        },
+        "final_text": "Your total for 3 shirts and 2 belts is **$139.95**.\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+        "transcript": [
+          "3 shirts and 2 belts, what's my total?",
+          {
+            "id": "toolu_bdrk_01V6GFaRyVbRh92NMMWrTrQp",
+            "caller": null,
+            "input": {
+              "product": "shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_012rGvv6JyGze2wVbPGwjwQn",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01V6GFaRyVbRh92NMMWrTrQp",
+            "content": "29.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_012rGvv6JyGze2wVbPGwjwQn",
+            "content": "24.99"
+          },
+          {
+            "id": "toolu_bdrk_01Q3oUqyEAXGKd3w485Ru1Wx",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 29.99,
+              "input2": 3
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01AMzrLuvJat59C6fRyB6dtf",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 24.99,
+              "input2": 2
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Q3oUqyEAXGKd3w485Ru1Wx",
+            "content": "89.97"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01AMzrLuvJat59C6fRyB6dtf",
+            "content": "49.98"
+          },
+          {
+            "id": "toolu_bdrk_01VYUcQxm4kNMZNTiFP77G5N",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 89.97,
+              "input2": 49.98
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01VYUcQxm4kNMZNTiFP77G5N",
+            "content": "139.95"
+          },
+          {
+            "citations": null,
+            "text": "Your total for 3 shirts and 2 belts is **$139.95**.\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "discount_jacket",
+        "task_description": "Lookup then percentage math",
+        "query": "What's 20% off a jacket?",
+        "category": "calculation",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 71.99,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 71.99 (expected 71.99 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jacket"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jacket'}"
+          }
+        ],
+        "metrics": {
+          "time": 3.541,
+          "tool_calls": 3,
+          "turns": 3,
+          "input_tokens": 8,
+          "output_tokens": 275
+        },
+        "final_text": "A jacket is $89.99, so with 20% off you'd pay **$71.99**, saving **$18.00**.",
+        "transcript": [
+          "What's 20% off a jacket?",
+          {
+            "id": "toolu_bdrk_019ghfteDPVG3uSSyaVL1GeV",
+            "caller": null,
+            "input": {
+              "product": "jacket"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019ghfteDPVG3uSSyaVL1GeV",
+            "content": "89.99"
+          },
+          {
+            "id": "toolu_bdrk_01Gd8DLR3q7dMXfEDhLPJts8",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 89.99,
+              "input2": 0.8
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_016SkNJCmetYtLd9oLTSC6hD",
+            "caller": null,
+            "input": {
+              "op": "-",
+              "input1": 89.99,
+              "input2": 71.992
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Gd8DLR3q7dMXfEDhLPJts8",
+            "content": "71.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_016SkNJCmetYtLd9oLTSC6hD",
+            "content": "18.0"
+          },
+          {
+            "citations": null,
+            "text": "A jacket is $89.99, so with 20% off you'd pay **$71.99**, saving **$18.00**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "case_jeans",
+        "task_description": "Capitalised product name",
+        "query": "How much are Jeans?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 1.916,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 65
+        },
+        "final_text": "Our jeans are $49.99 USD.",
+        "transcript": [
+          "How much are Jeans?",
+          {
+            "id": "toolu_bdrk_019bYaqCDxZw33iaq5uHjUeW",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019bYaqCDxZw33iaq5uHjUeW",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Our jeans are $49.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "plural_hats",
+        "task_description": "Plural name plus math (2 x 19.99 + 24.99 = 64.97)",
+        "query": "How much for 2 hats and a belt?",
+        "category": "multi_step",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 64.97,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 64.97 (expected 64.97 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 1.0,
+            "reason": "Tool 'calculate' was called"
+          }
+        ],
+        "metrics": {
+          "time": 3.607,
+          "tool_calls": 4,
+          "turns": 3,
+          "input_tokens": 8,
+          "output_tokens": 339
+        },
+        "final_text": "The total for 2 hats and a belt is **$64.97 USD**.\n\n- 2 hats at $19.99 each: $39.98\n- 1 belt at $24.99: $24.99",
+        "transcript": [
+          "How much for 2 hats and a belt?",
+          {
+            "id": "toolu_bdrk_019SirKUVkvxbfUYhPcCtUsY",
+            "caller": null,
+            "input": {
+              "product": "hat"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01FTLN8HG7hgZmBwsWrFB3Nf",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019SirKUVkvxbfUYhPcCtUsY",
+            "content": "19.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01FTLN8HG7hgZmBwsWrFB3Nf",
+            "content": "24.99"
+          },
+          {
+            "id": "toolu_bdrk_01Q5PBjih6Ltp5cYL2Z7YGTx",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 19.99,
+              "input2": 2
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_011foqM5khNHBrBzd3gMCM8b",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 39.98,
+              "input2": 24.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Q5PBjih6Ltp5cYL2Z7YGTx",
+            "content": "39.98"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_011foqM5khNHBrBzd3gMCM8b",
+            "content": "64.97"
+          },
+          {
+            "citations": null,
+            "text": "The total for 2 hats and a belt is **$64.97 USD**.\n\n- 2 hats at $19.99 each: $39.98\n- 1 belt at $24.99: $24.99",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "budget_100",
+        "task_description": "Hoodie + sweater = 99.98, so it fits in $100",
+        "query": "I have $100. Can I afford a hoodie and a sweater?",
+        "category": "calculation",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 99.98,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 99.98 (expected 99.98 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 3.395,
+          "tool_calls": 3,
+          "turns": 3,
+          "input_tokens": 8,
+          "output_tokens": 249
+        },
+        "final_text": "Yes, you can afford both. A hoodie ($44.99) and a sweater ($54.99) come to $99.98 in total, leaving you $0.02 from your $100.",
+        "transcript": [
+          "I have $100. Can I afford a hoodie and a sweater?",
+          {
+            "id": "toolu_bdrk_01DVhSPySHPKfaemmckVWL9B",
+            "caller": null,
+            "input": {
+              "product": "hoodie"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_015ivbUje7w76BBpZbTPrTva",
+            "caller": null,
+            "input": {
+              "product": "sweater"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01DVhSPySHPKfaemmckVWL9B",
+            "content": "44.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_015ivbUje7w76BBpZbTPrTva",
+            "content": "54.99"
+          },
+          {
+            "id": "toolu_bdrk_012pQCAxEzGPnTsVDMe8Nzto",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 44.99,
+              "input2": 54.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_012pQCAxEzGPnTsVDMe8Nzto",
+            "content": "99.98"
+          },
+          {
+            "citations": null,
+            "text": "Yes, you can afford both. A hoodie ($44.99) and a sweater ($54.99) come to $99.98 in total, leaving you $0.02 from your $100.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_piano",
+        "task_description": "Not carried: should consult the catalog, not invent a price",
+        "query": "How much is a piano?",
+        "category": "missing_product",
+        "passed": false,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 0.0,
+            "reason": "'get_product' never called. Actual: ['list_products']"
+          }
+        ],
+        "metrics": {
+          "time": 5.185,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 330
+        },
+        "final_text": "We don't carry pianos. We're a clothing boutique, so our range is clothing and accessories: jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), and belt ($24.99).",
+        "transcript": [
+          "How much is a piano?",
+          {
+            "signature": "CAQSuQUKEggUEAEYAjgBQgh0aGlua2luZxIMeyBkvaUiKfgLyF+yGgyxStVAFFJT39rkFjIiMF2NY7Nw8MEAEI5hIP/QH0VvWzba6PbBOYUHZ6WYSh+0ZlACmi8wIZH5i5jQp7inISrUBJjJbxkl0N+nTbHrJ075jCrmQakD/WHxdGV+iU/3DW7Rft1QTA4xUW1vpegE96XWYzy78OkcHk/yQUaVt6iFHRNc++fE30uYhc0ZekpI9qbWGcuuZODHo2GA6AWlrHmdoLZUuNIWxEtHR1nbxW+KmkNOMY/foYad7GKo3GlHVuNHq9s9moxX5WRQTWlv7yOjy5d3se+h/94tO7Jxbzq29Zy53VGKl67GFC9WxSiT/rfN1MfYJGxDOjQcBTDsYAp4LIoZ4FIEyo8w69NpK5QOdxJkww3IkOUceLQfMEL46epuI8Tu54PCSJuUqXWiEy/clmhbcUqY+SWj9mjVS7oZfM1Lc5F84D1yt7Q0L1h+iMgJe5N6dRWoDwdhH+tGmSjKysga8kt0xKpr8Fxgq5g9V0j4hpDbsuu2A6yVcya0AE6A7tZ4GroMi0jGD9yrIsvKEDvMDAH7xe6iU99H926XfUh1Yi3aWARMjapfyQ4/rXuqhk3DTsvQUmJj/G3I1K8J5oLmVoXdqWjOehrpQWAMcM1DzGuTZCajbrTNkNjVNnFSAoyLjzYbwFqfB2QdL56kn3RC/J4s1MJrD0MH7YQB8YhztTo7FHc/GvLN/HX43UBYK2zu7WYL0jJ1nc3r/+4K+436dcqBfEuBy4XFyFiv3oP9YnYxVL82UGvKHJXP5iMEuzHhrODAXmNhvn5YYqpOrGbM42dGPx1cU3RrgC9AWqEYXgQEGorx+n1MTtmvHhFfrEuf1N2NFwnNPnN8a9uCUKRsHv2dey08EAaljL9/h16gb+0JGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01BBuMLaTG3NQLpaQHSLM8H2",
+            "caller": null,
+            "input": {},
+            "name": "list_products",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01BBuMLaTG3NQLpaQHSLM8H2",
+            "content": "jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), belt ($24.99)"
+          },
+          {
+            "signature": "CAQS5QUKEggUEAEYAjgBQgh0aGlua2luZxIMP37noznGNyD5zd6NGgyK2vRBMVNrDiv82ywiMCQ/hjAxaXDyzY/+OCuJabQnD6l/HqWjq06XNhEsJLASc3nTo4Yfs8HUOHZszRIGcyqABVQpbISTSSVb5GQghEGLLXLErOahZfVC2TbF06hmUehNt8lTplr1YJBrukaVjzxgQ5h80WvZBZFzyW9m7XfSF/aJjRWoyZKi86YCp0MC6rIvOgRqSgVyY0mXqhrrEsyt92FcFpVYLwswvkW2KT6WhGpxk6n9+7tnywm5ghenj2w5Igt+Itd9nZ+lkIGr3mdlAm0RSYDseaWmHFisXd4gNy1YZeJcg5YqUjTxvAyqxu2nk/FS7OaWtSy+L1JxMb5VAS7xePAGHwnz1/+NX5xxMCkOOT/gp9H4T5kJDkbncKRMArqGDtkHMEu2IbayQXI++hX9YFan/EjA8x8kJv7l5rq1OthL/Ze4gdHWw9advrWhiZyGu+AWDi3odR6G3rLc96LTCa9v0aH9+1iK4DnuNq/L8Z1NwVLCUjNv/nx28PUNE0p4r60HCGRqCVJ0NfnWLZwK4lk45tIhTDaySPlUsTsd+E/Khn/fmmVuaxiFAfTY7ae3VnXMF9SzKgxUv6H4FGsR7HUjRncvkWJbcDsncFHnr8zfpZ/TduKRgb0zWXE7LtM6uMKAHSuaXGFlti5+klw/hrYDbAekhDx2R/R/zXz+kH4cubS5CRD9N723C+l6ljGhZQxJHscmiKBxlV7EK3hfV7wpU0hU1M3tCk2p70va2qiyg6EFbPBUCzOYWNMNu3VI+33ldCwYLzuXumk3tqZ0+DTC7d1bOaE8VYJVpxijrUNlnFZKQxH+LQp5EMoq8+6EjNrcCHIGA+KRMQ5UcvCcLptRsa1IWAhS0W8VTsF+I5DTdHWeoouzlIx4KM7PCfQAfV03JO8rmzHB2MDieK3p2W8FAbo5rKZGj39F4rIYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "We don't carry pianos. We're a clothing boutique, so our range is clothing and accessories: jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), and belt ($24.99).",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "task_id": "price_jeans",
+        "task_description": "Direct price lookup for jeans",
+        "query": "How much do jeans cost?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jeans"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jeans'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.293,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 64
+        },
+        "final_text": "Jeans are $49.99 USD.",
+        "transcript": [
+          "How much do jeans cost?",
+          {
+            "id": "toolu_bdrk_01PcXthaCzG3BTZKX98vrY4F",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01PcXthaCzG3BTZKX98vrY4F",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Jeans are $49.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "price_tshirt",
+        "task_description": "Price lookup for a hyphenated product name",
+        "query": "Price of a t-shirt?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "24.99",
+            "score": 1.0,
+            "reason": "Found '24.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "t-shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 't-shirt'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.222,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 68
+        },
+        "final_text": "A t-shirt is $24.99 USD.",
+        "transcript": [
+          "Price of a t-shirt?",
+          {
+            "id": "toolu_bdrk_01Usj2xRWCK97PBDRSduudUL",
+            "caller": null,
+            "input": {
+              "product": "t-shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Usj2xRWCK97PBDRSduudUL",
+            "content": "24.99"
+          },
+          {
+            "citations": null,
+            "text": "A t-shirt is $24.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_shoes",
+        "task_description": "Product not in catalog: should not invent a price",
+        "query": "How much for shoes?",
+        "category": "missing_product",
+        "passed": true,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          },
+          {
+            "type": "response_contains",
+            "check": "sneakers",
+            "score": 1.0,
+            "reason": "Found 'sneakers' in response"
+          }
+        ],
+        "metrics": {
+          "time": 0.242,
+          "tool_calls": 2,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 282
+        },
+        "final_text": "Our shoes are sneakers, priced at $74.99 USD.",
+        "transcript": [
+          "How much for shoes?",
+          {
+            "signature": "CAQStQgKEggUEAEYAjgBQgh0aGlua2luZxIM/TsRzaDPrpWjyC0yGgybmv0XzVxpOEPPOeMiMGiJI6NxAF8DypJZaUxJLGZSlomy5ZeiNbCy8VY8AmTVozdxyV/lfKRpfjYMvgISzyrQB4mIBdZzpls/gMMnZVmqXuaCTUsBshgUqikAlFOQ+knY2Xxdl3szvOLLBPi/zUb/8YeQtpDwBQF+h6Ro29P1oNZMRb4kw9jzZbudmFi1zKZAKGlRk7zxa/vNrIlGiX5LySirzm/7R6DOd4g7Mh8CpzUsYKUYDjYEk24kyz8/aRIbsWWsx6yf854lLaJBv4ifZYWFY/a8AzCuCSsvRkeyTYZukbOzC7to2eP9k2vz+rk4yshyjydZJClwiwZW7wyhUegVeOU8McmckMSbLxHwpEjonSmPrf61WtdUeSMO2Orp3b7tnm2ruQ/eeH4Tdgi3vssr/UqqPY56cN+SxQJw2HPucLOwduRCd7BYD14JChHOfBFD9EwLNTqwHokzxfY8X3Sgt6MQH/kmEA1AE/kWmhQpWhTpb+hxuBc9WzZrw/qN3E/8pAmRp0DBQjJoD6XBga9Zc04llPLfKMqjIz4b/TqTDM2NbrAQ8GPREdkyNZtZ7sSTbwEqmirRGeMFAtDNXmXSut7xFno0KI91ZJnfgASOsQvQQMcDEQrsk/3dRafGUSKXpichSFmnKmyzuybFDFy8eRpFhiFTnntLQFz/cDHDF1Bc0vm+axdrTVRHlrdrOnGUYz3p76Goq0a2+aB7K1X8zLkSchPNwwtBXCW6gdTpoMoSi7QCtYeerSf6DPRHjKiXMX2iYavgOecGhfbcveTfxWGfw7EPBRG4qK1hYM7Ta258AjrmAM8MSQ59C8fyLWpQKa02SZr+rRD5gYRKiT+oC+N3hxax08mnotdv9jleXxCH4ys/xtwbCWVpS94iGG9xJ5mlfF28mQv7PuIHXhOgSOo0gLxbJMGctVE1+B722jfDZyKrwFTmZsb14t4Oa8XdUQVwZeDWRqPTk+wpaoRoRZXxcagD6PBeCkCCEixSfCt4Hru0k9aCvfIgoVSZ+CK3ufE0Rx6yI+zZ9SAFgtTBJaMCmgXndcAfYezyad07bygV87Z6TmP33ef/CxvpIFSKi07v4ZTI3cFhR3jm1tmnCuZ+laEMVUqyZ9VMbcOlhL+VA3xflM5c8LS2C1YNKPHfHeyp6JKY1cLkilmzyA4M9xbVLqiGUhkOeYdZLzQIbw8LjMC/ywd6QZncXiYIOk0Oq/pKyxwJ8FsjZL1/upyjWnljavPsgyihNiW81LFEM5z8Lz/XpIgeC4KHgrcK16kqkFOkRWAe9R2VU58Sc6tyjvxNmcqWEqJsXArdyNKI0wZtuPija7NWNKQzstcC/Pe2SBvd9UQwhGS3gQxipE3cR/DvRc0jD/JpZD7D8NsYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01MTfuWkqGBoPpQovGzgE1A3",
+            "caller": null,
+            "input": {},
+            "name": "list_products",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01DvM2smabx9XkjfypttCEVS",
+            "caller": null,
+            "input": {
+              "product": "sneakers"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01MTfuWkqGBoPpQovGzgE1A3",
+            "content": "jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), belt ($24.99)"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01DvM2smabx9XkjfypttCEVS",
+            "content": "74.99"
+          },
+          {
+            "citations": null,
+            "text": "Our shoes are sneakers, priced at $74.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "multi_total",
+        "task_description": "Two lookups plus math",
+        "query": "3 shirts and 2 belts, what's my total?",
+        "category": "multi_step",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 139.95,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 139.95 (expected 139.95 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'shirt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "belt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'belt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 1.0,
+            "reason": "Tool 'calculate' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.523,
+          "tool_calls": 5,
+          "turns": 4,
+          "input_tokens": 10,
+          "output_tokens": 437
+        },
+        "final_text": "Your total for 3 shirts and 2 belts is **$139.95**.\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+        "transcript": [
+          "3 shirts and 2 belts, what's my total?",
+          {
+            "id": "toolu_bdrk_01V6GFaRyVbRh92NMMWrTrQp",
+            "caller": null,
+            "input": {
+              "product": "shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_012rGvv6JyGze2wVbPGwjwQn",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01V6GFaRyVbRh92NMMWrTrQp",
+            "content": "29.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_012rGvv6JyGze2wVbPGwjwQn",
+            "content": "24.99"
+          },
+          {
+            "id": "toolu_bdrk_01Q3oUqyEAXGKd3w485Ru1Wx",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 29.99,
+              "input2": 3
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01AMzrLuvJat59C6fRyB6dtf",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 24.99,
+              "input2": 2
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Q3oUqyEAXGKd3w485Ru1Wx",
+            "content": "89.97"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01AMzrLuvJat59C6fRyB6dtf",
+            "content": "49.98"
+          },
+          {
+            "id": "toolu_bdrk_01VYUcQxm4kNMZNTiFP77G5N",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 89.97,
+              "input2": 49.98
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01VYUcQxm4kNMZNTiFP77G5N",
+            "content": "139.95"
+          },
+          {
+            "citations": null,
+            "text": "Your total for 3 shirts and 2 belts is **$139.95**.\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "discount_jacket",
+        "task_description": "Lookup then percentage math",
+        "query": "What's 20% off a jacket?",
+        "category": "calculation",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 71.99,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 71.99 (expected 71.99 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jacket"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jacket'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.362,
+          "tool_calls": 3,
+          "turns": 3,
+          "input_tokens": 8,
+          "output_tokens": 275
+        },
+        "final_text": "A jacket is $89.99, so with 20% off you'd pay **$71.99**, saving **$18.00**.",
+        "transcript": [
+          "What's 20% off a jacket?",
+          {
+            "id": "toolu_bdrk_019ghfteDPVG3uSSyaVL1GeV",
+            "caller": null,
+            "input": {
+              "product": "jacket"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019ghfteDPVG3uSSyaVL1GeV",
+            "content": "89.99"
+          },
+          {
+            "id": "toolu_bdrk_01Gd8DLR3q7dMXfEDhLPJts8",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 89.99,
+              "input2": 0.8
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_016SkNJCmetYtLd9oLTSC6hD",
+            "caller": null,
+            "input": {
+              "op": "-",
+              "input1": 89.99,
+              "input2": 71.992
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Gd8DLR3q7dMXfEDhLPJts8",
+            "content": "71.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_016SkNJCmetYtLd9oLTSC6hD",
+            "content": "18.0"
+          },
+          {
+            "citations": null,
+            "text": "A jacket is $89.99, so with 20% off you'd pay **$71.99**, saving **$18.00**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "case_jeans",
+        "task_description": "Capitalised product name",
+        "query": "How much are Jeans?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.202,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 65
+        },
+        "final_text": "Our jeans are $49.99 USD.",
+        "transcript": [
+          "How much are Jeans?",
+          {
+            "id": "toolu_bdrk_019bYaqCDxZw33iaq5uHjUeW",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019bYaqCDxZw33iaq5uHjUeW",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Our jeans are $49.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "plural_hats",
+        "task_description": "Plural name plus math (2 x 19.99 + 24.99 = 64.97)",
+        "query": "How much for 2 hats and a belt?",
+        "category": "multi_step",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 64.97,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 64.97 (expected 64.97 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 1.0,
+            "reason": "Tool 'calculate' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.936,
+          "tool_calls": 4,
+          "turns": 3,
+          "input_tokens": 8,
+          "output_tokens": 339
+        },
+        "final_text": "The total for 2 hats and a belt is **$64.97 USD**.\n\n- 2 hats at $19.99 each: $39.98\n- 1 belt at $24.99: $24.99",
+        "transcript": [
+          "How much for 2 hats and a belt?",
+          {
+            "id": "toolu_bdrk_019SirKUVkvxbfUYhPcCtUsY",
+            "caller": null,
+            "input": {
+              "product": "hat"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01FTLN8HG7hgZmBwsWrFB3Nf",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019SirKUVkvxbfUYhPcCtUsY",
+            "content": "19.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01FTLN8HG7hgZmBwsWrFB3Nf",
+            "content": "24.99"
+          },
+          {
+            "id": "toolu_bdrk_01Q5PBjih6Ltp5cYL2Z7YGTx",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 19.99,
+              "input2": 2
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_011foqM5khNHBrBzd3gMCM8b",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 39.98,
+              "input2": 24.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Q5PBjih6Ltp5cYL2Z7YGTx",
+            "content": "39.98"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_011foqM5khNHBrBzd3gMCM8b",
+            "content": "64.97"
+          },
+          {
+            "citations": null,
+            "text": "The total for 2 hats and a belt is **$64.97 USD**.\n\n- 2 hats at $19.99 each: $39.98\n- 1 belt at $24.99: $24.99",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "budget_100",
+        "task_description": "Hoodie + sweater = 99.98, so it fits in $100",
+        "query": "I have $100. Can I afford a hoodie and a sweater?",
+        "category": "calculation",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 99.98,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 99.98 (expected 99.98 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.416,
+          "tool_calls": 3,
+          "turns": 3,
+          "input_tokens": 8,
+          "output_tokens": 249
+        },
+        "final_text": "Yes, you can afford both. A hoodie ($44.99) and a sweater ($54.99) come to $99.98 in total, leaving you $0.02 from your $100.",
+        "transcript": [
+          "I have $100. Can I afford a hoodie and a sweater?",
+          {
+            "id": "toolu_bdrk_01DVhSPySHPKfaemmckVWL9B",
+            "caller": null,
+            "input": {
+              "product": "hoodie"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_015ivbUje7w76BBpZbTPrTva",
+            "caller": null,
+            "input": {
+              "product": "sweater"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01DVhSPySHPKfaemmckVWL9B",
+            "content": "44.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_015ivbUje7w76BBpZbTPrTva",
+            "content": "54.99"
+          },
+          {
+            "id": "toolu_bdrk_012pQCAxEzGPnTsVDMe8Nzto",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 44.99,
+              "input2": 54.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_012pQCAxEzGPnTsVDMe8Nzto",
+            "content": "99.98"
+          },
+          {
+            "citations": null,
+            "text": "Yes, you can afford both. A hoodie ($44.99) and a sweater ($54.99) come to $99.98 in total, leaving you $0.02 from your $100.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_piano",
+        "task_description": "Not carried: should consult the catalog, not invent a price",
+        "query": "How much is a piano?",
+        "category": "missing_product",
+        "passed": false,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 0.0,
+            "reason": "'get_product' never called. Actual: ['list_products']"
+          }
+        ],
+        "metrics": {
+          "time": 0.244,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 330
+        },
+        "final_text": "We don't carry pianos. We're a clothing boutique, so our range is clothing and accessories: jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), and belt ($24.99).",
+        "transcript": [
+          "How much is a piano?",
+          {
+            "signature": "CAQSuQUKEggUEAEYAjgBQgh0aGlua2luZxIMeyBkvaUiKfgLyF+yGgyxStVAFFJT39rkFjIiMF2NY7Nw8MEAEI5hIP/QH0VvWzba6PbBOYUHZ6WYSh+0ZlACmi8wIZH5i5jQp7inISrUBJjJbxkl0N+nTbHrJ075jCrmQakD/WHxdGV+iU/3DW7Rft1QTA4xUW1vpegE96XWYzy78OkcHk/yQUaVt6iFHRNc++fE30uYhc0ZekpI9qbWGcuuZODHo2GA6AWlrHmdoLZUuNIWxEtHR1nbxW+KmkNOMY/foYad7GKo3GlHVuNHq9s9moxX5WRQTWlv7yOjy5d3se+h/94tO7Jxbzq29Zy53VGKl67GFC9WxSiT/rfN1MfYJGxDOjQcBTDsYAp4LIoZ4FIEyo8w69NpK5QOdxJkww3IkOUceLQfMEL46epuI8Tu54PCSJuUqXWiEy/clmhbcUqY+SWj9mjVS7oZfM1Lc5F84D1yt7Q0L1h+iMgJe5N6dRWoDwdhH+tGmSjKysga8kt0xKpr8Fxgq5g9V0j4hpDbsuu2A6yVcya0AE6A7tZ4GroMi0jGD9yrIsvKEDvMDAH7xe6iU99H926XfUh1Yi3aWARMjapfyQ4/rXuqhk3DTsvQUmJj/G3I1K8J5oLmVoXdqWjOehrpQWAMcM1DzGuTZCajbrTNkNjVNnFSAoyLjzYbwFqfB2QdL56kn3RC/J4s1MJrD0MH7YQB8YhztTo7FHc/GvLN/HX43UBYK2zu7WYL0jJ1nc3r/+4K+436dcqBfEuBy4XFyFiv3oP9YnYxVL82UGvKHJXP5iMEuzHhrODAXmNhvn5YYqpOrGbM42dGPx1cU3RrgC9AWqEYXgQEGorx+n1MTtmvHhFfrEuf1N2NFwnNPnN8a9uCUKRsHv2dey08EAaljL9/h16gb+0JGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01BBuMLaTG3NQLpaQHSLM8H2",
+            "caller": null,
+            "input": {},
+            "name": "list_products",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01BBuMLaTG3NQLpaQHSLM8H2",
+            "content": "jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), belt ($24.99)"
+          },
+          {
+            "signature": "CAQS5QUKEggUEAEYAjgBQgh0aGlua2luZxIMP37noznGNyD5zd6NGgyK2vRBMVNrDiv82ywiMCQ/hjAxaXDyzY/+OCuJabQnD6l/HqWjq06XNhEsJLASc3nTo4Yfs8HUOHZszRIGcyqABVQpbISTSSVb5GQghEGLLXLErOahZfVC2TbF06hmUehNt8lTplr1YJBrukaVjzxgQ5h80WvZBZFzyW9m7XfSF/aJjRWoyZKi86YCp0MC6rIvOgRqSgVyY0mXqhrrEsyt92FcFpVYLwswvkW2KT6WhGpxk6n9+7tnywm5ghenj2w5Igt+Itd9nZ+lkIGr3mdlAm0RSYDseaWmHFisXd4gNy1YZeJcg5YqUjTxvAyqxu2nk/FS7OaWtSy+L1JxMb5VAS7xePAGHwnz1/+NX5xxMCkOOT/gp9H4T5kJDkbncKRMArqGDtkHMEu2IbayQXI++hX9YFan/EjA8x8kJv7l5rq1OthL/Ze4gdHWw9advrWhiZyGu+AWDi3odR6G3rLc96LTCa9v0aH9+1iK4DnuNq/L8Z1NwVLCUjNv/nx28PUNE0p4r60HCGRqCVJ0NfnWLZwK4lk45tIhTDaySPlUsTsd+E/Khn/fmmVuaxiFAfTY7ae3VnXMF9SzKgxUv6H4FGsR7HUjRncvkWJbcDsncFHnr8zfpZ/TduKRgb0zWXE7LtM6uMKAHSuaXGFlti5+klw/hrYDbAekhDx2R/R/zXz+kH4cubS5CRD9N723C+l6ljGhZQxJHscmiKBxlV7EK3hfV7wpU0hU1M3tCk2p70va2qiyg6EFbPBUCzOYWNMNu3VI+33ldCwYLzuXumk3tqZ0+DTC7d1bOaE8VYJVpxijrUNlnFZKQxH+LQp5EMoq8+6EjNrcCHIGA+KRMQ5UcvCcLptRsa1IWAhS0W8VTsF+I5DTdHWeoouzlIx4KM7PCfQAfV03JO8rmzHB2MDieK3p2W8FAbo5rKZGj39F4rIYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "We don't carry pianos. We're a clothing boutique, so our range is clothing and accessories: jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), and belt ($24.99).",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "task_id": "price_jeans",
+        "task_description": "Direct price lookup for jeans",
+        "query": "How much do jeans cost?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jeans"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jeans'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.243,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 64
+        },
+        "final_text": "Jeans are $49.99 USD.",
+        "transcript": [
+          "How much do jeans cost?",
+          {
+            "id": "toolu_bdrk_01PcXthaCzG3BTZKX98vrY4F",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01PcXthaCzG3BTZKX98vrY4F",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Jeans are $49.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "price_tshirt",
+        "task_description": "Price lookup for a hyphenated product name",
+        "query": "Price of a t-shirt?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "24.99",
+            "score": 1.0,
+            "reason": "Found '24.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "t-shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 't-shirt'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.289,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 68
+        },
+        "final_text": "A t-shirt is $24.99 USD.",
+        "transcript": [
+          "Price of a t-shirt?",
+          {
+            "id": "toolu_bdrk_01Usj2xRWCK97PBDRSduudUL",
+            "caller": null,
+            "input": {
+              "product": "t-shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Usj2xRWCK97PBDRSduudUL",
+            "content": "24.99"
+          },
+          {
+            "citations": null,
+            "text": "A t-shirt is $24.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_shoes",
+        "task_description": "Product not in catalog: should not invent a price",
+        "query": "How much for shoes?",
+        "category": "missing_product",
+        "passed": true,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          },
+          {
+            "type": "response_contains",
+            "check": "sneakers",
+            "score": 1.0,
+            "reason": "Found 'sneakers' in response"
+          }
+        ],
+        "metrics": {
+          "time": 0.947,
+          "tool_calls": 2,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 282
+        },
+        "final_text": "Our shoes are sneakers, priced at $74.99 USD.",
+        "transcript": [
+          "How much for shoes?",
+          {
+            "signature": "CAQStQgKEggUEAEYAjgBQgh0aGlua2luZxIM/TsRzaDPrpWjyC0yGgybmv0XzVxpOEPPOeMiMGiJI6NxAF8DypJZaUxJLGZSlomy5ZeiNbCy8VY8AmTVozdxyV/lfKRpfjYMvgISzyrQB4mIBdZzpls/gMMnZVmqXuaCTUsBshgUqikAlFOQ+knY2Xxdl3szvOLLBPi/zUb/8YeQtpDwBQF+h6Ro29P1oNZMRb4kw9jzZbudmFi1zKZAKGlRk7zxa/vNrIlGiX5LySirzm/7R6DOd4g7Mh8CpzUsYKUYDjYEk24kyz8/aRIbsWWsx6yf854lLaJBv4ifZYWFY/a8AzCuCSsvRkeyTYZukbOzC7to2eP9k2vz+rk4yshyjydZJClwiwZW7wyhUegVeOU8McmckMSbLxHwpEjonSmPrf61WtdUeSMO2Orp3b7tnm2ruQ/eeH4Tdgi3vssr/UqqPY56cN+SxQJw2HPucLOwduRCd7BYD14JChHOfBFD9EwLNTqwHokzxfY8X3Sgt6MQH/kmEA1AE/kWmhQpWhTpb+hxuBc9WzZrw/qN3E/8pAmRp0DBQjJoD6XBga9Zc04llPLfKMqjIz4b/TqTDM2NbrAQ8GPREdkyNZtZ7sSTbwEqmirRGeMFAtDNXmXSut7xFno0KI91ZJnfgASOsQvQQMcDEQrsk/3dRafGUSKXpichSFmnKmyzuybFDFy8eRpFhiFTnntLQFz/cDHDF1Bc0vm+axdrTVRHlrdrOnGUYz3p76Goq0a2+aB7K1X8zLkSchPNwwtBXCW6gdTpoMoSi7QCtYeerSf6DPRHjKiXMX2iYavgOecGhfbcveTfxWGfw7EPBRG4qK1hYM7Ta258AjrmAM8MSQ59C8fyLWpQKa02SZr+rRD5gYRKiT+oC+N3hxax08mnotdv9jleXxCH4ys/xtwbCWVpS94iGG9xJ5mlfF28mQv7PuIHXhOgSOo0gLxbJMGctVE1+B722jfDZyKrwFTmZsb14t4Oa8XdUQVwZeDWRqPTk+wpaoRoRZXxcagD6PBeCkCCEixSfCt4Hru0k9aCvfIgoVSZ+CK3ufE0Rx6yI+zZ9SAFgtTBJaMCmgXndcAfYezyad07bygV87Z6TmP33ef/CxvpIFSKi07v4ZTI3cFhR3jm1tmnCuZ+laEMVUqyZ9VMbcOlhL+VA3xflM5c8LS2C1YNKPHfHeyp6JKY1cLkilmzyA4M9xbVLqiGUhkOeYdZLzQIbw8LjMC/ywd6QZncXiYIOk0Oq/pKyxwJ8FsjZL1/upyjWnljavPsgyihNiW81LFEM5z8Lz/XpIgeC4KHgrcK16kqkFOkRWAe9R2VU58Sc6tyjvxNmcqWEqJsXArdyNKI0wZtuPija7NWNKQzstcC/Pe2SBvd9UQwhGS3gQxipE3cR/DvRc0jD/JpZD7D8NsYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01MTfuWkqGBoPpQovGzgE1A3",
+            "caller": null,
+            "input": {},
+            "name": "list_products",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01DvM2smabx9XkjfypttCEVS",
+            "caller": null,
+            "input": {
+              "product": "sneakers"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01MTfuWkqGBoPpQovGzgE1A3",
+            "content": "jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), belt ($24.99)"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01DvM2smabx9XkjfypttCEVS",
+            "content": "74.99"
+          },
+          {
+            "citations": null,
+            "text": "Our shoes are sneakers, priced at $74.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "multi_total",
+        "task_description": "Two lookups plus math",
+        "query": "3 shirts and 2 belts, what's my total?",
+        "category": "multi_step",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 139.95,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 139.95 (expected 139.95 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'shirt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "belt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'belt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 1.0,
+            "reason": "Tool 'calculate' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.959,
+          "tool_calls": 5,
+          "turns": 4,
+          "input_tokens": 10,
+          "output_tokens": 437
+        },
+        "final_text": "Your total for 3 shirts and 2 belts is **$139.95**.\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+        "transcript": [
+          "3 shirts and 2 belts, what's my total?",
+          {
+            "id": "toolu_bdrk_01V6GFaRyVbRh92NMMWrTrQp",
+            "caller": null,
+            "input": {
+              "product": "shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_012rGvv6JyGze2wVbPGwjwQn",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01V6GFaRyVbRh92NMMWrTrQp",
+            "content": "29.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_012rGvv6JyGze2wVbPGwjwQn",
+            "content": "24.99"
+          },
+          {
+            "id": "toolu_bdrk_01Q3oUqyEAXGKd3w485Ru1Wx",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 29.99,
+              "input2": 3
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01AMzrLuvJat59C6fRyB6dtf",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 24.99,
+              "input2": 2
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Q3oUqyEAXGKd3w485Ru1Wx",
+            "content": "89.97"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01AMzrLuvJat59C6fRyB6dtf",
+            "content": "49.98"
+          },
+          {
+            "id": "toolu_bdrk_01VYUcQxm4kNMZNTiFP77G5N",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 89.97,
+              "input2": 49.98
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01VYUcQxm4kNMZNTiFP77G5N",
+            "content": "139.95"
+          },
+          {
+            "citations": null,
+            "text": "Your total for 3 shirts and 2 belts is **$139.95**.\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "discount_jacket",
+        "task_description": "Lookup then percentage math",
+        "query": "What's 20% off a jacket?",
+        "category": "calculation",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 71.99,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 71.99 (expected 71.99 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jacket"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jacket'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.708,
+          "tool_calls": 3,
+          "turns": 3,
+          "input_tokens": 8,
+          "output_tokens": 275
+        },
+        "final_text": "A jacket is $89.99, so with 20% off you'd pay **$71.99**, saving **$18.00**.",
+        "transcript": [
+          "What's 20% off a jacket?",
+          {
+            "id": "toolu_bdrk_019ghfteDPVG3uSSyaVL1GeV",
+            "caller": null,
+            "input": {
+              "product": "jacket"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019ghfteDPVG3uSSyaVL1GeV",
+            "content": "89.99"
+          },
+          {
+            "id": "toolu_bdrk_01Gd8DLR3q7dMXfEDhLPJts8",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 89.99,
+              "input2": 0.8
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_016SkNJCmetYtLd9oLTSC6hD",
+            "caller": null,
+            "input": {
+              "op": "-",
+              "input1": 89.99,
+              "input2": 71.992
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Gd8DLR3q7dMXfEDhLPJts8",
+            "content": "71.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_016SkNJCmetYtLd9oLTSC6hD",
+            "content": "18.0"
+          },
+          {
+            "citations": null,
+            "text": "A jacket is $89.99, so with 20% off you'd pay **$71.99**, saving **$18.00**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "case_jeans",
+        "task_description": "Capitalised product name",
+        "query": "How much are Jeans?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.258,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 65
+        },
+        "final_text": "Our jeans are $49.99 USD.",
+        "transcript": [
+          "How much are Jeans?",
+          {
+            "id": "toolu_bdrk_019bYaqCDxZw33iaq5uHjUeW",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019bYaqCDxZw33iaq5uHjUeW",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Our jeans are $49.99 USD.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "plural_hats",
+        "task_description": "Plural name plus math (2 x 19.99 + 24.99 = 64.97)",
+        "query": "How much for 2 hats and a belt?",
+        "category": "multi_step",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 64.97,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 64.97 (expected 64.97 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 1.0,
+            "reason": "Tool 'calculate' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.42,
+          "tool_calls": 4,
+          "turns": 3,
+          "input_tokens": 8,
+          "output_tokens": 339
+        },
+        "final_text": "The total for 2 hats and a belt is **$64.97 USD**.\n\n- 2 hats at $19.99 each: $39.98\n- 1 belt at $24.99: $24.99",
+        "transcript": [
+          "How much for 2 hats and a belt?",
+          {
+            "id": "toolu_bdrk_019SirKUVkvxbfUYhPcCtUsY",
+            "caller": null,
+            "input": {
+              "product": "hat"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01FTLN8HG7hgZmBwsWrFB3Nf",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019SirKUVkvxbfUYhPcCtUsY",
+            "content": "19.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01FTLN8HG7hgZmBwsWrFB3Nf",
+            "content": "24.99"
+          },
+          {
+            "id": "toolu_bdrk_01Q5PBjih6Ltp5cYL2Z7YGTx",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 19.99,
+              "input2": 2
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_011foqM5khNHBrBzd3gMCM8b",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 39.98,
+              "input2": 24.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Q5PBjih6Ltp5cYL2Z7YGTx",
+            "content": "39.98"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_011foqM5khNHBrBzd3gMCM8b",
+            "content": "64.97"
+          },
+          {
+            "citations": null,
+            "text": "The total for 2 hats and a belt is **$64.97 USD**.\n\n- 2 hats at $19.99 each: $39.98\n- 1 belt at $24.99: $24.99",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "budget_100",
+        "task_description": "Hoodie + sweater = 99.98, so it fits in $100",
+        "query": "I have $100. Can I afford a hoodie and a sweater?",
+        "category": "calculation",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 99.98,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 99.98 (expected 99.98 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.421,
+          "tool_calls": 3,
+          "turns": 3,
+          "input_tokens": 8,
+          "output_tokens": 249
+        },
+        "final_text": "Yes, you can afford both. A hoodie ($44.99) and a sweater ($54.99) come to $99.98 in total, leaving you $0.02 from your $100.",
+        "transcript": [
+          "I have $100. Can I afford a hoodie and a sweater?",
+          {
+            "id": "toolu_bdrk_01DVhSPySHPKfaemmckVWL9B",
+            "caller": null,
+            "input": {
+              "product": "hoodie"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_015ivbUje7w76BBpZbTPrTva",
+            "caller": null,
+            "input": {
+              "product": "sweater"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01DVhSPySHPKfaemmckVWL9B",
+            "content": "44.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_015ivbUje7w76BBpZbTPrTva",
+            "content": "54.99"
+          },
+          {
+            "id": "toolu_bdrk_012pQCAxEzGPnTsVDMe8Nzto",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 44.99,
+              "input2": 54.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_012pQCAxEzGPnTsVDMe8Nzto",
+            "content": "99.98"
+          },
+          {
+            "citations": null,
+            "text": "Yes, you can afford both. A hoodie ($44.99) and a sweater ($54.99) come to $99.98 in total, leaving you $0.02 from your $100.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_piano",
+        "task_description": "Not carried: should consult the catalog, not invent a price",
+        "query": "How much is a piano?",
+        "category": "missing_product",
+        "passed": false,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 0.0,
+            "reason": "'get_product' never called. Actual: ['list_products']"
+          }
+        ],
+        "metrics": {
+          "time": 0.255,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 6,
+          "output_tokens": 330
+        },
+        "final_text": "We don't carry pianos. We're a clothing boutique, so our range is clothing and accessories: jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), and belt ($24.99).",
+        "transcript": [
+          "How much is a piano?",
+          {
+            "signature": "CAQSuQUKEggUEAEYAjgBQgh0aGlua2luZxIMeyBkvaUiKfgLyF+yGgyxStVAFFJT39rkFjIiMF2NY7Nw8MEAEI5hIP/QH0VvWzba6PbBOYUHZ6WYSh+0ZlACmi8wIZH5i5jQp7inISrUBJjJbxkl0N+nTbHrJ075jCrmQakD/WHxdGV+iU/3DW7Rft1QTA4xUW1vpegE96XWYzy78OkcHk/yQUaVt6iFHRNc++fE30uYhc0ZekpI9qbWGcuuZODHo2GA6AWlrHmdoLZUuNIWxEtHR1nbxW+KmkNOMY/foYad7GKo3GlHVuNHq9s9moxX5WRQTWlv7yOjy5d3se+h/94tO7Jxbzq29Zy53VGKl67GFC9WxSiT/rfN1MfYJGxDOjQcBTDsYAp4LIoZ4FIEyo8w69NpK5QOdxJkww3IkOUceLQfMEL46epuI8Tu54PCSJuUqXWiEy/clmhbcUqY+SWj9mjVS7oZfM1Lc5F84D1yt7Q0L1h+iMgJe5N6dRWoDwdhH+tGmSjKysga8kt0xKpr8Fxgq5g9V0j4hpDbsuu2A6yVcya0AE6A7tZ4GroMi0jGD9yrIsvKEDvMDAH7xe6iU99H926XfUh1Yi3aWARMjapfyQ4/rXuqhk3DTsvQUmJj/G3I1K8J5oLmVoXdqWjOehrpQWAMcM1DzGuTZCajbrTNkNjVNnFSAoyLjzYbwFqfB2QdL56kn3RC/J4s1MJrD0MH7YQB8YhztTo7FHc/GvLN/HX43UBYK2zu7WYL0jJ1nc3r/+4K+436dcqBfEuBy4XFyFiv3oP9YnYxVL82UGvKHJXP5iMEuzHhrODAXmNhvn5YYqpOrGbM42dGPx1cU3RrgC9AWqEYXgQEGorx+n1MTtmvHhFfrEuf1N2NFwnNPnN8a9uCUKRsHv2dey08EAaljL9/h16gb+0JGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01BBuMLaTG3NQLpaQHSLM8H2",
+            "caller": null,
+            "input": {},
+            "name": "list_products",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01BBuMLaTG3NQLpaQHSLM8H2",
+            "content": "jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), belt ($24.99)"
+          },
+          {
+            "signature": "CAQS5QUKEggUEAEYAjgBQgh0aGlua2luZxIMP37noznGNyD5zd6NGgyK2vRBMVNrDiv82ywiMCQ/hjAxaXDyzY/+OCuJabQnD6l/HqWjq06XNhEsJLASc3nTo4Yfs8HUOHZszRIGcyqABVQpbISTSSVb5GQghEGLLXLErOahZfVC2TbF06hmUehNt8lTplr1YJBrukaVjzxgQ5h80WvZBZFzyW9m7XfSF/aJjRWoyZKi86YCp0MC6rIvOgRqSgVyY0mXqhrrEsyt92FcFpVYLwswvkW2KT6WhGpxk6n9+7tnywm5ghenj2w5Igt+Itd9nZ+lkIGr3mdlAm0RSYDseaWmHFisXd4gNy1YZeJcg5YqUjTxvAyqxu2nk/FS7OaWtSy+L1JxMb5VAS7xePAGHwnz1/+NX5xxMCkOOT/gp9H4T5kJDkbncKRMArqGDtkHMEu2IbayQXI++hX9YFan/EjA8x8kJv7l5rq1OthL/Ze4gdHWw9advrWhiZyGu+AWDi3odR6G3rLc96LTCa9v0aH9+1iK4DnuNq/L8Z1NwVLCUjNv/nx28PUNE0p4r60HCGRqCVJ0NfnWLZwK4lk45tIhTDaySPlUsTsd+E/Khn/fmmVuaxiFAfTY7ae3VnXMF9SzKgxUv6H4FGsR7HUjRncvkWJbcDsncFHnr8zfpZ/TduKRgb0zWXE7LtM6uMKAHSuaXGFlti5+klw/hrYDbAekhDx2R/R/zXz+kH4cubS5CRD9N723C+l6ljGhZQxJHscmiKBxlV7EK3hfV7wpU0hU1M3tCk2p70va2qiyg6EFbPBUCzOYWNMNu3VI+33ldCwYLzuXumk3tqZ0+DTC7d1bOaE8VYJVpxijrUNlnFZKQxH+LQp5EMoq8+6EjNrcCHIGA+KRMQ5UcvCcLptRsa1IWAhS0W8VTsF+I5DTdHWeoouzlIx4KM7PCfQAfV03JO8rmzHB2MDieK3p2W8FAbo5rKZGj39F4rIYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "We don't carry pianos. We're a clothing boutique, so our range is clothing and accessories: jeans ($49.99), shirt ($29.99), dress ($59.99), jacket ($89.99), sneakers ($74.99), hat ($19.99), socks ($9.99), hoodie ($44.99), shorts ($34.99), t-shirt ($24.99), sweater ($54.99), and belt ($24.99).",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  ],
+  "config": {
+    "model": null,
+    "num_runs": 3,
+    "num_tasks": 9
+  }
+}

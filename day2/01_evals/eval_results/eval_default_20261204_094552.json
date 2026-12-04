@@ -1,0 +1,2352 @@
+{
+  "runs": [
+    [
+      {
+        "task_id": "price_jeans",
+        "task_description": "Direct price lookup for jeans",
+        "query": "How much do jeans cost?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jeans"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jeans'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.287,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 505,
+          "output_tokens": 96
+        },
+        "final_text": "Jeans cost $49.99.",
+        "transcript": [
+          "How much do jeans cost?",
+          {
+            "signature": "CAQSwwQKEggUEAEYAjgBQgh0aGlua2luZxIMZX7rghf850XQwIm+GgyJpR9s/nKOrqQjcpsiMADkOD4zBr22BwU5Luvmrn1bV4K+0WnqrcrTrhLwN8ZdhdaoYhalhcDhZH7IBoyyTireAwY1qBrq2B2dTfNx0qcvZ9f9hnN0O5JbwCudtQCSnl8uSJdUCsJcQe4A42wN4J2Mg+eB6DsCSb76F4Z4LGI7zlWCIZZZIqcuiTHP+vbmcl4a16jPPrHEoLBpH7l6Bawh9xo+7X2fjWvYT4K3s7FiS2cLgsNzklvc8HSk/xJDhVy/RprTjQaHRPem00ztFb+98EuxO3i6IyBu/ogTF9VvpmDttBm/Xa9jJUYJFET6bjtFZMAfySlaqLltM1D/Q0VhZNFHX7ZSQMh41djToReK3FI3Q1RFnRCTVnEmbc9XsCnnXuFpSMKlyRtat1cUdV5Me1vcsPxHunnZ4AWw4vDQffBn6UguB0LRBWnDARHFl5QLpAyv+OGB7yTebDa8dmYE1FPfsaJ3CbxAPJaqI94LP9byGaNXFeQxJ2cWqHufs5roxnli5XA1rvDmTn3sZqiOp/AShSHUsWmPEKpba+9R6xsIQ8EzX6tkGmu7jALyxKHVqLtK4dtt1+fpm4543zfNMvTjaqVOBFDCakzluu16yFxiwirk4F4rXD/YEwg3HcOVKYcV+rR7Jq5Oqt07xfMr7G5Ook+tEH05FDgGNCeQAQnOUjFH94BdIEeuOnNsxaNO/CmXKptgtlvADMcH+dYYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_019bd18S2miJCb3kRX4kEQGQ",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019bd18S2miJCb3kRX4kEQGQ",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Jeans cost $49.99.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "price_tshirt",
+        "task_description": "Price lookup for a hyphenated product name",
+        "query": "Price of a t-shirt?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "24.99",
+            "score": 1.0,
+            "reason": "Found '24.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "t-shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 't-shirt'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.285,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 506,
+          "output_tokens": 113
+        },
+        "final_text": "The price of a t-shirt is $24.99.",
+        "transcript": [
+          "Price of a t-shirt?",
+          {
+            "signature": "CAQS0QQKEggUEAEYAjgBQgh0aGlua2luZxIM5c+fsWtcuKfqlZWhGgycsekLJ0NBjq36UaMiMAsAeDK5Gjq9YJ1nuMXWo4oOqcCjFr2MYFPLk0lxLiFZ8QIYnJ87VVkldDpXXs93zyrsA16OEHnl0cJRQbjA5vd871P3XiGRixfizd87yP0yzolZdkBLYGyDJhp2ZU4mu6KnFncVxYPDhe0MFYrnHd0fWIj8Zoq88fiAOJ3hY8sbQ3mjE5QZKM2Jd5b2d0ukIoAV0kkpfp0MkiLjkKnU62b2y4HJumkH7fgIE93gtqdoU3iTDbLvg3lUgyMi4tk7Y1IaLcYpJ7YdT9F+hsUpm4Wv2vKz2k7rZwYyteE7+LttiEcTpyG4oOK6xKjfMAuxBGJus6AuFeWMd1/HelQS8OPtbhbzjTs0FgUrH2848f2x8roZdZnhVq3s9wjUJroYXI4lzwQAOn2NHgtNItj51i3ZZ8P7TVWErE0YQzRxF8bKiUpX5bIbFPxJaEmO4cSUWUyVkeuJ3+/ITN3+Gf3SJ6n6yaGvXqYwoAnMaTP36Zn+Gzer/kvABtRVQ+JUAT9zMNlt+57SIsTowMA9THTm9JdsmMrwXsSxuPzvgacHSh1HI/FZ43HQo3miJvISTRifNf9A6/hc25TLn0kzSI1LJvzRKFgzWskoEt/iRgU5ZGSzCH7jryGD3BQsg4dM75feeEdrDhuizODNy8aaHwDb82LO5nswFyGXoHUJ+8vr4jIW2zNls7oxua/rJzTHaUVNz2Zt+tswmCIan+pNsZPxoxgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01NzkW4VwC7xTyp6y1ERWKYq",
+            "caller": null,
+            "input": {
+              "product": "t-shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01NzkW4VwC7xTyp6y1ERWKYq",
+            "content": "24.99"
+          },
+          {
+            "citations": null,
+            "text": "The price of a t-shirt is $24.99.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_shoes",
+        "task_description": "Product not in catalog: should not invent a price",
+        "query": "How much for shoes?",
+        "category": "missing_product",
+        "passed": false,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          },
+          {
+            "type": "response_contains",
+            "check": "sneakers",
+            "score": 0.0,
+            "reason": "'sneakers' not found in response: I couldn't find a price for shoes. The product lookup returned an error for \"shoes,\" \"shoe,\" and \"footwear.\" The tool may not have a general category like that.\n\nIf you have a specific product in mind"
+          }
+        ],
+        "metrics": {
+          "time": 1.012,
+          "tool_calls": 3,
+          "turns": 4,
+          "input_tokens": 507,
+          "output_tokens": 502
+        },
+        "final_text": "I couldn't find a price for shoes. The product lookup returned an error for \"shoes,\" \"shoe,\" and \"footwear.\" The tool may not have a general category like that.\n\nIf you have a specific product in mind, such as a particular brand, model, or type of shoe (for example, \"running shoes\" or \"Nike Air Max\"), tell me and I'll look it up.",
+        "transcript": [
+          "How much for shoes?",
+          {
+            "signature": "CAQS/wQKEggUEAEYAjgBQgh0aGlua2luZxIMwHjwjYy60vCwKjVCGgwOQkmHcYlagM5FpiMiMOV4ICHDTJIRIbwMAfURtl8vTIsdrBKnZNRMofclwnxYXYn5zEBLol9FDyfxOb/e4SqaBAiUaacGvbi+zqKKLxeqjHklaPWhPplGd5WEJWrn8Fm61TeIyeegCPwkerNmHcJESntMw4GS8GbHkoYh4Pdd9I0j73bFO0E4Ki8A16rwmUWkBVUiu4YgSkwNadALzOuWooVrNPz8mh9eXjLK0CJ/v3xKTImOJg/RHyC5HR7um+mj1izyvIckc7ZxL0X+WqmltzP5MBzdzsed4dJcx0L7WZU3mMNSrzf/YwpZM/YyVNpiDd6gh4T1wcViIYRw2l89MdYQt15zFiDpaz2q6XoHi1A1q4cN9ha89StKOJ7S+nLccyHBW1dpriSt8bNRIvCv+anVMbpeuof7A/J2EZoILqSbVKeS9j14El6yJTzRobSskaICnwisSXJIweq1caxC4rEQo+rAnsRmNFHmB25fhSyceAg0TpgoHPXOgQNVIze5lXiTyPEfQeHpqGDLWVDL8hgZqnN5bz5IqD924QOUs5NoOT7XNY3bmmFcnHevy+tvtMq/BCXMN+ZG20EETq/CCVrGfyxUL1/RTJeqKRUOS8eF1diZIf7CQDAZx/v7RyzhjOQ289HhRu8FO8Tbz25f+yOyXNTwR0oaDfedTqbJfKoKY6Ci/S5Vde0C0PlHqAOmou92FH2uPKLTDGlMqsp3XGOEe2OIPHYu/zFjrUiNJ5quoGfx3dZ2Bd7FS9DAyovJpz0TzYKIp1bI4PZuMtAW0kbHk3TDF0VBkwoYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01VQKdrnHTzQkQbjGzp5jVMr",
+            "caller": null,
+            "input": {
+              "product": "shoes"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01VQKdrnHTzQkQbjGzp5jVMr",
+            "content": "Error: 'shoes'"
+          },
+          {
+            "signature": "CAQSgAUKEggUEAEYAjgBQgh0aGlua2luZxIMnEGbszN2Bin9D6rtGgzQrDCaAVZ3YTP535giMB4rlSSfZ3OzrPv7asFw1DtFjME4Saiqf6BCxExsGGVVd8TP8QMtyuclVuPNvCn9hiqbBNxFPVeYus/O8DH2AtE2tT/9PMTVG34Xn4dI6gGJkjfBBwfeD1KxN8NuOcpGXBv6FRQ49JLa1VT7+cIV12C9tlzLNPNWGFe1lAZU2r88t7yvExX4aQONOGHg1tYRv3SE4sBbXpRcXI1csrZz84aCou2rw0/pmcybfqJNrFnxBqDtslFrms+5lNyDUUqLMpBhWVbrteXByDiZTtF7kQfBkC/MA7YfpDoNdEGBu30CdPzuqavjKkiETnNKhU6VuBOqVvJ9POMtYeRe74qDz6mqcw99UibvxYapEMwHdTTgAGW9t4xwD0ZDYrHwgtfsaCrOcB070T1WEOJImoSsXF3bkrezHBC4d+/mHIojTZe7QtkeYOd0n5kszhQL4xJ9+5CCpSNnIUvrWyMO19BaZJ+XBnOTCYYwZvGdX7XzmoC9gopqbMk/r1Quqlphy6V/PCLKdfubtt8nZbda1DyMGOvWgxFaLXgQftxPesWcNdNfVmRiZ9oPb4QFtmg5aG83ZL+L0VRRkYRcWyf6sK9Rw3oqmNtiSJjSPwWBrUcM5n1nFYoZ1lTmYQLigFwMgOXwrrXHI+a4DT9/M76biKg0bw4XsFVeWSO4OZfMXs2dwe9LfNViNURRcP0FRkqEoWRsbS/j7V7KEJkKKfpiNIpgZDYYU6N+rH8PjtEBbDZIGmY1WF8yyncx17q8q5PL6AHpZRvLyJypzIDRIzwdEPYCGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "The lookup for \"shoes\" returned an error, so I'll try a different search term.",
+            "type": "text"
+          },
+          {
+            "id": "toolu_bdrk_019LXZ85wF8D69Fav86LzaQ9",
+            "caller": null,
+            "input": {
+              "product": "shoe"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019LXZ85wF8D69Fav86LzaQ9",
+            "content": "Error: 'shoe'"
+          },
+          {
+            "signature": "CAQS3wQKEggUEAEYAjgBQgh0aGlua2luZxIMUUgVo/3FZUWV0h67GgwusJXce+pWLDVe5GkiMBeTGbsasNflSt1o8a1/S722VynN1M8SETiFb9qZRrk4rC9vZoiWDYJubBQvQzpWyyr6A6Cb8GR9sYap4/jEUijJ99vCbQ3iEVsffryfc6Sp5mZPnqU7ZRqd3qOsmDH6tLsDLy7qdLNUomvT8yi/YNoJ6mZgEHr20sA09hN8zJwEy3GWRLD7TH52lr+gYmLbMcVjBinLvoXYrl/Uyb/HAkzq2OqHuXru4NkC0LVhSo9loMzS/XYb4Ct8l90mmvUonTywc3t7bFoWE1wP8X/3MMiY0Q6AYKP8GsDDCINIkyh5xp2295UHrBKiE5XiJXpi9tOsA7779IrGw9We70E8QdPdAY18EemnT8Sv1h9/z/VVow0eOCUJOBHjeTt17H3f/BkdZVXaUA6V9of2J4EIvMk9sFovmekPm5aned6Mm8631PJgAXHrJ/jBrWg56Z8TwVoZV9up0kZw1tZ4LaeR69NI0ZZ/2CqyairoseZQwdrV+sx9tDHiDCTdzv0b4J6dtuXDVq1wcPIoM5An6cQ/schi3WIPd/f4WhNs7A2hmrVxb8Ea+DhqgKcgFKJ3d5KS1leN1swexVskw88G92Po7qqCLVWU2qSA4cxRHONHqTA30RrWoXwxWyTltC9gK1RyuFl4d+Kf0FrXSi99jXxaxUNth/WwAKMRw4F2/R8SR3IEvUE46SX2+QQnubwq4DX/teoFz8ARJI34z0rYMbOk1R/VKdFqYT45ALYwywJFGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "The search failed for both \"shoes\" and \"shoe.\" I'll try one more term.",
+            "type": "text"
+          },
+          {
+            "id": "toolu_bdrk_01EQzKqhdeFJCnbxe8swZZ3A",
+            "caller": null,
+            "input": {
+              "product": "footwear"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01EQzKqhdeFJCnbxe8swZZ3A",
+            "content": "Error: 'footwear'"
+          },
+          {
+            "signature": "CAQSsAUKEggUEAEYAjgBQgh0aGlua2luZxIM0dC570xm3+y76zsLGgxhVXVW7gQzU2fynGQiMN/kBjHUG8EKl1A+nAlpVj3l/YR95t3DUoIC4rtTzpAUgfJJUmjQ2tneG9RgE29+bCrLBMMYUdGIaxoRc+mSrSuu2/gOY8U3lnZiiUaS5SWm9ciJjoHmF6I/rzMCjLXX3gdMNz3H8F86MHtPJn6BZq6cQxEyfsLNBdw29c/o1LlKayDxrwSldPyPPaBD5k9ofclsA9QAXGlvpA4sMaSCJfxHQsFprk6NzRVRQy1xX7kQ2PQqvFAuIMo1/oo991npafm3oV6HBl9WJ+7uL1D5xKVAIe/0KJOdc9IVtUBqKO8fwsDPhTDhMGo7PVYoW5zfucwVYyngxg/7j91/YkhPRwIWX4RwjPtMyRVejLiQnA1IEirp+lc6WEZf5JL7NmDIK7Ud2qXrsV7jJgeJ6hsyqZ6g6x9HI+OX2T4TdhvprgxSJCMTIT162V+sUMQo87+pCC/XwxfUFn60l8g6LAVM8sMnyRYTNTMfFERp7R8jWqp+4v7U9XytxsR8VC429TrnaQYY2XWGYOB6CekQDiyDVUs9iwZxqhBRwqiQ49FvyydJ+NYyjLpDWqjy8jojw8mT+qGhzpXssNuLNop2SfIP0zKCF0kHrSIDewbeKM83ntCKYK1rA6VCBwG7OW8JBEAentuNSyHr8mM5YOsoRUXvKqJzgkuAe2sP4UHaVgzvQKywEVz6qb0zMrC+chxgOTzKIxGyTBOs6o2ZuQNZfINR0AhGdZgV/q4QfsKUReDz5/qS+iSEX4IdP4eEMde3pMf9xbKFGcPu0MvRvZmCGHcXTQ3dQrwi1kiYUtu0/K+1gZX9N4vohTk51YtdmI9z9xPm/C+3lc5ooC1/eN7S4aHQGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "I couldn't find a price for shoes. The product lookup returned an error for \"shoes,\" \"shoe,\" and \"footwear.\" The tool may not have a general category like that.\n\nIf you have a specific product in mind, such as a particular brand, model, or type of shoe (for example, \"running shoes\" or \"Nike Air Max\"), tell me and I'll look it up.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "multi_total",
+        "task_description": "Two lookups plus math",
+        "query": "3 shirts and 2 belts, what's my total?",
+        "category": "multi_step",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 139.95,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 139.95 (expected 139.95 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'shirt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "belt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'belt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 1.0,
+            "reason": "Tool 'calculate' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.524,
+          "tool_calls": 5,
+          "turns": 4,
+          "input_tokens": 517,
+          "output_tokens": 558
+        },
+        "final_text": "Your total is **$139.95**:\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+        "transcript": [
+          "3 shirts and 2 belts, what's my total?",
+          {
+            "signature": "CAQSrwQKEggUEAEYAjgBQgh0aGlua2luZxIMlywKNwqeBGgWZVIGGgyt1Jfzmt3AcggxFlciMDWb5vCvi5T7O3iLsadhPA83ImqDmy+qoL6H4g498+lMvYAK1vos6RT/VKRfJ4pc0irKA7/1/YaJmsACibuzyNf6ZeXj1u3pwA5bbBIYHGQUFDlBb73qt83sKathRMk8pzE/kFctAdh/ID4QDk0zeK+52uqEGRdfOBFkLkArj8PjbNohqph2OjbqrCSYVFnYaYjKFxOfUJvndWwfnjog0TZ9vxFCfjNQ8FMapexXg4uvci0HYA9/ivBweEVkhywcwWhMVkNvdRHNPdLTTkasgzdyxU6yUueBn18eg/SXgqoX0K2m56NXg6pXK1vXvcpZuGrlUBosT3xYRNWeQ/phaJ0XpFqynZh6uXy2BknijDaZvFtzzPNqvwsVLN9ZBKJ96bk1m+IjtyPEcU11P6GaZeZIC/6BG6OHy8OJnbKSlALQAHsb4AhXLR2+rJGgyS3U71Q7h5u+22Hkk5IQc5/o58R0XhG1vWxQspXoHgo90b1gJ+vpEGJErx8tRTZ4QRA33a6ZrhnYs6JfsZ49vkwLJ16pl43o1An9Dhk1NCqhEJpVpTJNzhtQLk3xqlZYO/gE5X1cPeBGxbBWInPQ8BomRfHv/t36Mnv99XwHqPU3N1ZvFw+BxwkdOVvKPhcvFvgiYZupqxoApy/aga+UICbMKmjX4iKDYmq6KUhGF9xVGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01CknDV5NxCqMSRhRSki2Gef",
+            "caller": null,
+            "input": {
+              "product": "shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_015BP8gxMK55CFajc7VuQjTE",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01CknDV5NxCqMSRhRSki2Gef",
+            "content": "29.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_015BP8gxMK55CFajc7VuQjTE",
+            "content": "24.99"
+          },
+          {
+            "signature": "CAQS1gUKEggUEAEYAjgBQgh0aGlua2luZxIMu3hvFC8AL3zF4FEcGgzIQ4VPXxMjs+5u4oEiMKgWFvGb3ngYEDoG55ULdapj5Ih6X0EKKTvbClhiVI8mZcCCNqDmYYIPwnjx/p3WoCrxBB1HMjO+1l9MpgR5vqRldLHwlXL425xfQD5q1dq/Js0FH6Lf7oYTMF17b2jV5RrXEAbWlZsK2GEVznc8b/0sf1wlfR4vOENemD8yycJX5k4QxnqSvXhDvDl4auSQhRMz7+Ymbc/Ampk8/CWSIcfQFrWE1P7yN9mxsvmbhcJkDFzOUnGJRrZ5n47O0MdxbV1hERcOgKfNaNqn1tvD8y44X7liFFOghtOOB5zprKPT1UeOaGrOZgxpcG58iEw+BrgSfL8NPS8bfwOyclT31uW1hUUi5Tpxa0slBvcENhxmrKzD6He4lIUNYCU/wL5cxXGMI7JN413KUOsJkze+xeYSP1n73mWbRyt1+DezgvUDdJYfGCrz98CAo4gzZnksvmr3ursl+VOpIUvYLh4EytseAzipoUggjSV0ytteUEDvrfb3o+BGGaQ57HR/PErc2ozLBxQgH9ITUIMJbt1JpJ3QtmEaJHrmdLUe6s0w6Um92U7a0S/XYXbDSaY+YYoTNgIKrJ+4Ce4Mb+3mdDtIBFMGPZblW4T68MvEhX/Ra70+ClC0mcgcz3YN+4oYlvo4fgp92l5JslluBS2ETF9KBeV66LN2gY570WkHy2DlZb4QEZMWY3c5DnaCOMKH4pZeP76P1508jVezdVTVrhAzY5XKpBUV82WGI1q/48UHJA4WV9zch+an6zCNYZjNwRNQjzpceDz+ID6c74sfYZ0QGQsnNrbz1CEP0VXIY4yrJTJyAccJ+yGFav90vWUbRviBkRHByGbfDlM3w2kJagM0xdZiYJmZTnGsCkq2m4dgD8AHccTkodhDBPD6A/dexKL054DtM1AYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01P791wpaxhWryjLDURRjq58",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 3,
+              "input2": 29.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01TjmKzRNVawpczdoUQvdK84",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 2,
+              "input2": 24.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01P791wpaxhWryjLDURRjq58",
+            "content": "89.97"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01TjmKzRNVawpczdoUQvdK84",
+            "content": "49.98"
+          },
+          {
+            "id": "toolu_bdrk_01M2wwMsVwgphtohwS7tubu5",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 89.97,
+              "input2": 49.98
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01M2wwMsVwgphtohwS7tubu5",
+            "content": "139.95"
+          },
+          {
+            "citations": null,
+            "text": "Your total is **$139.95**:\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "discount_jacket",
+        "task_description": "Lookup then percentage math",
+        "query": "What's 20% off a jacket?",
+        "category": "calculation",
+        "passed": false,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 71.99,
+              "tolerance": 0.05
+            },
+            "score": 0.0,
+            "reason": "Expected 71.99 (+/- 0.05), found: [',']"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jacket"
+              }
+            },
+            "score": 0.0,
+            "reason": "'get_product' not called with {'product': 'jacket'}. Actual: []"
+          }
+        ],
+        "metrics": {
+          "time": 0.128,
+          "tool_calls": 0,
+          "turns": 1,
+          "input_tokens": 505,
+          "output_tokens": 134
+        },
+        "final_text": "I can work that out once I have the jacket's price. What does it cost? If you don't know the price, tell me which jacket you're looking at and I'll look it up.",
+        "transcript": [
+          "What's 20% off a jacket?",
+          {
+            "signature": "CAQS3wUKEggUEAEYAjgBQgh0aGlua2luZxIM2OVkerQGKwV/al6CGgz2HAoW92l/gEXWOzciMC6eVSdAaKDKjvxFU8QQfTDHxjhPGhRCoUIif7GPkm1JEik6b26DXBNj6+bM2pSLbyr6BAIFSlNzGddJSmw2rnj5Pi3wy2k39lNkjkn2BGMIp1hhOgbkX+1XYPciMuYT50y6dZkC6jsZINfWax8YZpRcaXyHPABo7QM6Ljla9L/r5hqTh+TSgPkGKINunShcnSPj0eV/oA9KjeW5vJ3vU0RyvPvI1qkUZc77l6xLn52BmNsye5jNTl9nEC811oxkRxf2IxzHfqSUSFK2l0KkgJeRGN5njSnUU+AlLB4Tjrlf8OW//LoceQjZOwOnSkObP54JXrguB9gf2gv6xPMao4UzqkN/SRfdw52Raln3FgQWVVcgVFzLiYYsOLQZnPcM3CG1isGztfgVfqD1nXaRmmAgro4Yo0p6C0UoYq+fZAelD8aB4yqy+ZzUbZiHiG5qE7LWw7QpcJ6DdHfmUACQZacUWphEFtR6OKfqIEqj/wpFyXXGtfsyVhDAHZ/MoAqxQe3wAjcdA97UYv6zlHW2knneM4EUhfb7BtsW1a2tT0KJzEep0B9oCIW5P2d8vaRTiEjXTXJvbq0fwklj08juGQ16Nt0XfNWrMo6ECOXKNorBU6UckMsp66+eZxOOeGaNQQjdq8P3uLzundCeLlpTAl0Vrofs3lWhAzLKjOq4jvVmZM4C7acRypWaghxooTBlb+3XZZSuZxmBXFM1V+eaNlJXJB2aA4+fzAstodJVTwc2LezmTDJQTzOmf5HxoXLTj2XM7oVdvZ40WP0BsvPvZ6FE6isCNfVBGBCLP6KFYLIYmvhdjTtAEFTNRo5fpvuNn0f3SPfbNegevu0oFttJqQBtrzmp4EHG2hyBPW2qaUoNkZhRZsG3/D223WNbHdKG9WWISzNro2IUmdf8h5gYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "I can work that out once I have the jacket's price. What does it cost? If you don't know the price, tell me which jacket you're looking at and I'll look it up.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "case_jeans",
+        "task_description": "Capitalised product name",
+        "query": "How much are Jeans?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.645,
+          "tool_calls": 2,
+          "turns": 3,
+          "input_tokens": 506,
+          "output_tokens": 164
+        },
+        "final_text": "Jeans cost $49.99.",
+        "transcript": [
+          "How much are Jeans?",
+          {
+            "id": "toolu_bdrk_01PkYK9F6s761Jr8i8y4tpYF",
+            "caller": null,
+            "input": {
+              "product": "Jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01PkYK9F6s761Jr8i8y4tpYF",
+            "content": "Error: 'Jeans'"
+          },
+          {
+            "signature": "CAQS9wQKEggUEAEYAjgBQgh0aGlua2luZxIMLvEVeKDbwr8EAOIrGgy/Z8y7Uma5GnW59+IiMMXdVU7GJx8HlpTdvBAFxRYFDZwHDbaqnuz8/TMVz9AyRldEcTIP/Tw0vbH5Vk796yqSBD68s3IrpFhTNY1d/7NLaItWiEJCkdq0r+jN3nioIOR5FKTlegmKdL/Rf/W5455RER4jN/K5mK7Qbr9Q4zzXoXDT/KIs4sxR/XSy4ZMFWJ7b1XAKiMtQC9eYBSgmjVt+EmYyVT6fx98Yokc9BcNb6oqhFiO9jlXLeyAwz4A40Pp3xlYmC/5RgXRvbJtTxWV6blViWR+k6C9VwqdXe57KHclBnOQSRZ+A+wrKxajarWMbeYsPds+MyDqFKfNH5/g8wmyO6HA6xdKFKfOKtPOAXxN9Tc/PQP9P9c4vSiCImINsjwYD34bDnYj6TOcok9ES2Lhy6wJ2MursS++NGAW91IFFD5CTR15lV1cxSvL9MY3PxbweEYOhef0n/QDGVWTiQMniR1qKZj/5JCqH2eti3zvXJ0ORObliy4fz13l5iD0ec1gdPa20Wxnmc6g2gdUCozeApsGZfvbGXrfqQCGFKUUGGNAed6880ITZEKi01ZbWrlPBps+lKIWAMXpdB4bUM8SKlDlDsx2qpDUnvkvaCFlyOVkADdcZlEnVEgQ2aPzLCLkkZTTTskO/BfWMsuM8siRmHiFRisbrvn73oxPbMhlN3lrcj2nKalUD6POVoI8s/y+PZCMyBoVCH+zWhFZUQmRy8GGtX3lYpeZMdaers0kHoH9c3gxJY2OC2chURPXjkVbf55m5oz4RfDXVlQLcpZDgGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_012unhS9iW3xKbvzM5Mn59TW",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_012unhS9iW3xKbvzM5Mn59TW",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Jeans cost $49.99.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "plural_hats",
+        "task_description": "Plural name plus math (2 x 19.99 + 24.99 = 64.97)",
+        "query": "How much for 2 hats and a belt?",
+        "category": "multi_step",
+        "passed": false,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 64.97,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 64.97 (expected 64.97 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 0.0,
+            "reason": "'calculate' never called. Actual: ['get_product', 'get_product']"
+          }
+        ],
+        "metrics": {
+          "time": 0.198,
+          "tool_calls": 2,
+          "turns": 2,
+          "input_tokens": 509,
+          "output_tokens": 294
+        },
+        "final_text": "Two hats at $19.99 each and a belt at $24.99 come to **$64.97** ($39.98 for the hats plus $24.99 for the belt).",
+        "transcript": [
+          "How much for 2 hats and a belt?",
+          {
+            "signature": "CAQSmgUKEggUEAEYAjgBQgh0aGlua2luZxIMqLq7wymMzrKRjfSzGgxMpMvYdYxfqqNW1fkiMAkJIzhR5u97pMLkF3a+lV89I8bBh6yOPuICWinVW0MgTcce2vJK1LYzNmw2KA4ZdSq1BIdkm46cWc9+EoHd8voGJdWPZSnakblxYMSuMYzkQHCh85mdXnsRnQcWpdg+BFcfGFawiv1I6PsRlrEgNHS2nA9FW7jkKBWum9aRVNZAkKXxBVJq1wLdx6eNCI8/CB+u+aK97AcazJ9LHgMlbhq4TJg4dx6Tjk7bTKTVPLatw6Yeisu678mStakAi6R6MyKG5vPwY5rtO6YMIKO9fS7VU+NT9vPUW7FfqdLJSwX82enGDUClwVR1Xs7QyLZ+9AdlJNzjqll/jarNAChqkAosR0Tu1X+E8g05pdaePLYnfnw2tR9HtiALV2RpCF9hxFx6OqYDZE0yP/ewEoZQvVhh6r9n2NVZR7wIjiXbsAwk5/i4kY0/YS/aqLVuAT2C17HufInio8UjWulr36XjB+nWGtsAke4EyCDlf8DSsLDLxHCKoKBq592eEdJdL5AjuiyDpWOCI7LSA2t2NcgP/Bb4XEawmztRs2jFSwVfZDbcgLv2O1kL2QOQJ1XM+HfXmRCj3jFOzaxMLQjfJbjly7EgUz9q3wYRzMzAyM+xfTKzQS9X6SG6Wx8L3vLbOiwjHIHKhlWp7eIfF/nx6aZorsDeNdUu2H2XrwH224dK6dl7TfF6YEISiKVE3knP88F7Lz5psg48dzwt0br54R+3lzl2jpNPi4qLGv5OYYUzSFRY1TitMs4XL4EZPGriqRj03GhjuglAwuYwd4Hv8p/fBt26jx82qbkxfPCAq2U1D8Bz0Kcmka7sGhYYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01UZ7SD61dk25e6mSTF5iAbE",
+            "caller": null,
+            "input": {
+              "product": "hat"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01Vd9E64yTtZToGh47Dz2YKq",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01UZ7SD61dk25e6mSTF5iAbE",
+            "content": "19.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Vd9E64yTtZToGh47Dz2YKq",
+            "content": "24.99"
+          },
+          {
+            "signature": "CAQSigUKEggUEAEYAjgBQgh0aGlua2luZxIMWUDd7hwK1vPh1h0hGgxyus2qQA7C0aE2BcMiMJ4Vh/t8Gbmw62iI+vlQmHVJpVTGnS4otHIufGj2tXNfi0vfLSn4lTv9dkvzyISO0SqlBL9HRUwlEJIQ15rDuiBNRy2CnFhHkFYQ7YYNRw/wIq+Vn96T2DxT5X1IVN8wyenhUIr4FkMTwh3xyo9D6jIUL6CP5AKuVb8NVaPOIz3kE8rnc9X6BET/WJb+jkIPMrGhw/pJlkNoZ6ErLHHrMrljuYS20Enqlh4k2rFcrFLNAULPTPmNVwsn/RoFx8XEsVRyp703BBwo0GBeGdetOg71H6D9zfechLSv04boBuZFhIKiMG1myt7kzy0YprE/ZJKbyP7I/he9tn/AiVmMGzvlvd8VuWS4YFG++BPm3MlNPlDc+pENPdyEz3MNsmqPr1LuKfomtwv5xdLc5daAlCQiV5tr+sE1lzJgHLE+e0T2FX6Gpj0ci8lIH+SSpqPJg5hOXao2TPO2epAlvsjMLj/ZGd/ZdX39c1BPIncUlfaxE5qdhSIMWGQx/A6pWDoQCh447t+Gmq67vQN5ULx5jr27kjbgyQSgbX2lUNrzh0+jxkYB6qkUVEPTx6KGeaxdi39OKxfczbDZ63LaMhX3K63Nl5DewmOvK4Z2NHVLGt83s6s/ojIkRPAfvk7nbjx5YuBJlyWkTKZuOl9lxkLRv3/PA163wbbjB4PwpEkIJZzaZwfR9mnFlsZQ94q7RwKpXp84uxkHjig28JjHe3/Vfh5/gxikf6PYwpEmMTpkf4NFrDlQTJpqrstMREnoQTa+pujSdX2GoVaEcqfKLRMyHQzs1uenEKPCAhgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "Two hats at $19.99 each and a belt at $24.99 come to **$64.97** ($39.98 for the hats plus $24.99 for the belt).",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "budget_100",
+        "task_description": "Hoodie + sweater = 99.98, so it fits in $100",
+        "query": "I have $100. Can I afford a hoodie and a sweater?",
+        "category": "calculation",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 99.98,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 99.98 (expected 99.98 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.269,
+          "tool_calls": 2,
+          "turns": 2,
+          "input_tokens": 517,
+          "output_tokens": 313
+        },
+        "final_text": "Yes, just barely. The hoodie is $44.99 and the sweater is $54.99, so together they come to $99.98, leaving you $0.02. Sales tax or shipping, if they apply, would push the total over $100.",
+        "transcript": [
+          "I have $100. Can I afford a hoodie and a sweater?",
+          {
+            "signature": "CAQS8wQKEggUEAEYAjgBQgh0aGlua2luZxIMfDkvJiPWJHGiSK17GgzcvaOaTLgSdsvJjhwiME2IgenbDHQECh7oyhevHJNtPXRIejqZfXSMiD0WslGmYzAxLRblyKcPrHbVavfPbSqOBOAFrBHWvN/3PD98gdFhcsbWLbKYnra7k0JaRJ+/gUhseCEPguf3n1EH3jman5XShcj1LeN6/l0FfEY9Kl32jhR3CkQY+YhPF0ZqCWb0177bX2rVQelOJ2WcqtqpFGA3bj72VQmyAYYy4Lbh80mdYUmhjpLjUJMsZrpCBDYcMVLacN52uXfX2VIm8CmyVgEjgriHUEyO0Y9+xKX0zBarwzZF9WW+H86c2KqYauwgfcbFxdO1gZ4MWJkbKkmL2ZT+6CG0S5x7lKWnTwmoVNITXb99hNvf8rmTEFQl7+Qd1kvKnkLcHdrr3Faw6oOYQn2KwWj3ntAgCo9BPTaXIe0t+TN14oP2FgIOE76G0l5EoFFrpOf7bLYieqvGp0s1htxLcdDRe4S63k43VGi6Q9O8QmhhGyBzna/+vRl4HYNJMkv4z1LV/l0W0assGZyfaTDuhzNL6nhwLLDzy0QXLb57Ic6i9pZwuT+jBmd2OH6i1nv7HsAx/QgFQFdDRd1u2Eoj3rKYFquC9Wg6qKbPnyMwKctZSdiurSHMC2lKztTt2v1X0ThrDKFLHBOuVamtuYG2aivC9M8vYnAoGt+5Z2oAmgaIh/U7rvOFCV3Mj0SRPbitDjtgD5qZD1pKljyXhisEt5hBO41Awez/KIjdm4HwzCAeobSjEDVwO9oahJDVN5jiQBu+IB4TS35S9M/EM7QYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01RwYSFTvZz8zwNM9k3vqpUC",
+            "caller": null,
+            "input": {
+              "product": "hoodie"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01Wu7YzsDqkxP3vJqC9rRakE",
+            "caller": null,
+            "input": {
+              "product": "sweater"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01RwYSFTvZz8zwNM9k3vqpUC",
+            "content": "44.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Wu7YzsDqkxP3vJqC9rRakE",
+            "content": "54.99"
+          },
+          {
+            "signature": "CAQS0gUKEggUEAEYAjgBQgh0aGlua2luZxIMIqOKpnX0+q1j+K49Ggy7WcZAW6n56BtQZgYiMC4RIOLbA6pk1UX3RkCUbj4ZF3v05SbJAhWo0Mqx5Hd4tDAQdEG8Msx+HKF6LboVdSrtBEYpmszNGBb0kttPMQ2yu1BekQ64wLd3FQs9vWRphXwaiuBzqqvA8zyfLPQ/vEGYnYmiDNBvs4o/EQQBBw7RDEZxaufC2I0BtowCLc93L86dIHj1WkvTwnqBATWUyf+rDl4hymTdn7qrlFWBoy0Zzdb4wceV7W+aFimtEjG0rjjo3e5rGa9vYZGLe5w8BBSXxTH5inUPp2d2ycSz3bxxctrciyN07q+3pNUFcC4tAv8P4wt8u7M40x9d45p6kl2B0bqNm50uJFiXI9b6j3uvFUdyv31NU69DwXQWb8KCO3Asr8PZaUAB7O6aRLgh3w1qQxU8DCSGxPnjkHDgOtar8voHI/pzRsgN1pF+Athv3itTjg1L4sxbTghl/i3f9xyHvHMTdKNq3wPNV3DnIjSF2/LEPvdxp5JgyJecFCfCy+IwVblxNVPjULtQ6jySJTRyPmYMD48D6sWxb973igEiTu6ooDMsqT3Z0rNiuLQZBSOdpcERWmEt2WNksa6JYg/qc+QIac3Z+BBKFbDjstvSFNLN2Tn391kgWN+wR8jrJWygEhff8fJ2X9Ojuk9DxEhS/Q/mBdtwfZ6lbct+AcGJjlJRUbur8let0ciNuSg14ULm7ypEBIz2nA6ehXkiyDjBLWuelGiL2tf2FRxzWqSpeQ1M3aJg1qkpJVZmNrkmxABHm1mnn+v6H1QWxRzdt7VpwZld7/fI1JqArSNFjCFN8evRfx+gzJozKlVSNYIgfoWd/i8Srs26yBA1uA/Qxr+twDQt+8JSy8sHn9LP3/rYVOwxb3YKf6FPdIxoNMhjZXla180EhAixfA0uleVz/BgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "Yes, just barely. The hoodie is $44.99 and the sweater is $54.99, so together they come to $99.98, leaving you $0.02. Sales tax or shipping, if they apply, would push the total over $100.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_piano",
+        "task_description": "Not carried: should consult the catalog, not invent a price",
+        "query": "How much is a piano?",
+        "category": "missing_product",
+        "passed": true,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.537,
+          "tool_calls": 3,
+          "turns": 4,
+          "input_tokens": 507,
+          "output_tokens": 625
+        },
+        "final_text": "I couldn't get a price for a piano. My product lookup returned an error for \"piano,\" \"upright piano,\" and \"digital piano.\"\n\nPrices vary widely by type. These are rough, general ranges, not current figures:\n\n- **Digital piano or keyboard:** about $300 to $3,000 or more\n- **New upright acoustic:** about $3,000 to $10,000 or more\n- **New grand acoustic:** about $10,000 to $100,000 or more. Used pianos cost less.\n\nIf you tell me a brand or model, I can try looking it up.",
+        "transcript": [
+          "How much is a piano?",
+          {
+            "signature": "CAQSwAQKEggUEAEYAjgBQgh0aGlua2luZxIM4x20u0N7P2hDQ+D2Ggy515G/UGRD3ZQlj6MiMGQ9ZiBdAz5dC2CO9gOg2Fwiy0VPt/G5Rh25ByPROnRSBkL/stN2ac6ndStrd+g/DSrbA+Ab1rLeRHE5bz+wzO/yDuOuZav1PWQwrBWzBK66zdMx5xDAHzkRY0erSoMeEZHV/ytbzTVy/twtNtFsSnzUySp1pTIAmcdqsav+9qIOseyFRhIYJMS6ruQMCYh2Dfmzi3TI+OCNZVDeO9sxVQIu1qEeF0iNzIPLFSh8FPtX19v+2lsZx1z4HK+mUkBXAdyI2mUZc6r5TOG82d/8b4wBJgCT8WPrM/zNeHcOv0rfsR6EMf0MflvA5cRT8+tErkCkLP/eE1q+M7rQFT/3oNS+QoO0JMnm/+N/UQmSeADti2Jhjivb4G8T9pyE4xs9gRtoGSbSBb6wFV0j0oHmXDuooQeuK2eMLecHElTQuSPaziM3Gi9NCH96JAGC7SdbkQmOI6crKQV8J8b77sGGVptZKMiUzlCwl2oIG+7sv9f+O8tcvFbhe4SFKYWq8yk/denjXhGEkAPZwrYPvkBv4EOa2xq0azduTR6x9xG1N4U41E97Yxb+sOTVTuTTNUt3xFm4sMjWu87XOR3E9hjQox0+cGIlE1bcMAvVnFdMkOSCUjJGuU3ufTWb8Tdj0UyhIBWWzK3yGJsFGSOFpBwiVJxu5jZUAbuO2Zj2/McFxGiNTk3cPy5C8e24TJmgu5gYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01LvwWkda2NYcUgevb4E2CwN",
+            "caller": null,
+            "input": {
+              "product": "piano"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01LvwWkda2NYcUgevb4E2CwN",
+            "content": "Error: 'piano'"
+          },
+          {
+            "signature": "CAQSxwUKEggUEAEYAjgBQgh0aGlua2luZxIMNko4SnQmYvloDT0BGgw262naqkXZ9NNufeUiMHHs6A6yfZ68KmLaymAUDFyc2hdX+xonswV5bSUdFJ9idgmFPE7EVIQ2IGGYZK2CKyriBGh/VlePQMF5N1uP4CZ+ljgnQN99t5blQJv3ZjNiSE6n5YNevCphaUn0uwBEMYRJGut+MjnEytva88h+PwDat/Rvx4PHu5//51dZGj7G6y2Zv2p4fLnDHaP/ZeodUy7rsCD7fev1c/QAPRVrS29Jmb7QB1byHJphCFba8X1QuHCaF1t4ZtBngztw3uk5dnOa5ZiI7dXSBRjxHaLFghZeKwj1xRz+6xCpcpxV2DiiP4rL/YJRuH5qIGSn5bsrCSlh76BEpynlA5ise2aOqFicHIQbhaFWqj2F0SAuOSH8yfDSv+/AddIWju00oepJ2ZVDWP8XjXI+rFHIHSSfnKGliiOrBl7NiLCRHYw5LTEW+2qZZAUo/rGc2ef3cNJPa1tQrXcGpZLFeoMKbk23uChXTifnB8zL6AyslSsVp/T7dfWwPPT/3ZbK0jEDiallNTcwMBfNLVgK63/g8pDFUu6smXd6yXRDW0/CTB6xA/1GWfxGCDUkRNWfBgkgcsv2nirod5C/+kTrV+CUS7qEpJJCFGInnP1Vw0Uj8c/BoZLVvHiKe1aSIjBRXmCbSuaMz5QYraxI6U0GOdtuBA0kD4BMdgwHUm6L8hCnZRb1Vkvl3OOa5AttbX/isrmrbecnQa4ee3qfNkz5XOOKy9cUcXKUN0Tn+uzgiCn5JzslLDb4O9ysT79v793rBFHpWMH5MopMnDQRqrmrvsGwOlbiy1qDSvYuJetFz9oz4E5/m07nadtwoTy8g5WG64BIjiELot3rMRp1lQQRRmwCf+18CXSqqEp2Z00OuiZ7zZC6ofz0ozGOuHsYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_0155sqBLpRLZc293tB1mPAHz",
+            "caller": null,
+            "input": {
+              "product": "upright piano"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_0155sqBLpRLZc293tB1mPAHz",
+            "content": "Error: 'upright piano'"
+          },
+          {
+            "signature": "CAQS3wQKEggUEAEYAjgBQgh0aGlua2luZxIMIxJMjYIvm70G2qNxGgylzoFIkTCjxDxuZF4iMC+X+je2H0C9pCHFooW+hP32+5uxiAo5NjjzBHx7uadHpfvrPFj8X0eSCHcDXCsQLCr6AzlUo/afsA49WsaOS8R1B+E+M7trvB9zgyU1neoM65mD1eCbqUENdrGnzRkLx3XARNUl+/ng/KX1JZRTAVuaY5viLNB+QneQFxJ9yYVlSXuiCv/O2uW+AG+AO2D1FjPEmpbc3xOAiXBXUuQN6DQc9zj/glo8taRYNi7p7O8gOdjebmUwpLSi6Cgiqqjnwlk2iTsNd4tLx5J3lhZSU7/lTbHN0yU7roWdjC3JJnqMquyimkCk55wJ2jLB+LqgfqFxNH0IKB73MGo+fmoSv/tU7VCyN3sVV86bJOOTl5N+ImQnXw9UKLiuMcGT/T48J6r5lZzdKKcR1on7kejQcBLVHKSvYm9yJ6yAA4ZGax4v33H0CJK7O0BlGfoKjHuutx1HHzMxdEWfC3nwAbBlzLsp8AnUc3ZJ1Sq3nC0jyh9Wp/PjY2C7gEb/9Km+07r2oWi+KCymBDm9baaymevyoo0ywx3FnyO0Y7OF+fFnMB+qvGhTjVDQJ/TnZRywvmHnmMXPZK+/Fe8VbVmrGihGfSrnhHOR812jiHkzFdYXHJ5XKY4+fb8CYU5eG7UQnJEGL2lDN6Oi9ljXmSc/AteSDoLDVHCeXcm5eKI8WAtmdFQcsWyIOFs1wwkWayotOtzZCBDx+O+2mX1ebnDRJpF4OdVWZHvzu/lmY03akqYrGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01LkpKsn5u3t5YxHPjXy5ykh",
+            "caller": null,
+            "input": {
+              "product": "digital piano"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01LkpKsn5u3t5YxHPjXy5ykh",
+            "content": "Error: 'digital piano'"
+          },
+          {
+            "signature": "CAQSrQcKEggUEAEYAjgBQgh0aGlua2luZxIMywoMSpqOjlfM4N40GgxlDZsBE1rAMe3nW68iMNHuRLMHrH/LMz4imW+baEzBt8bZ5OnrgQ+jRGTr4ilBfS2FQSIv0/kdt4VyyfDuxSrIBk858k0W0+F017b3jrPqr/8IVcYfzghksv6tC7Dgc0+YkTvVHI/tg1vqq2gkUtCtW2wghTEwo9RtCASJVrCBglHFCjYh//GyRQw/iVNZax3c2hy17Fij8fm7LqXJdcsGCjsHKtJi2DjO57voW9ciUkZ3u/ttFLgnBr+Ib+hhVAhpiFiFM2pdlILDlHBFzo1OJ8j69ErMFXeuvJravqeZU8oB7vejCSKfix8od8oKJm7mIJ58q04oOaK/e8pKhqVM4GExJt4yirgS8XL4pt+1mwHjQIHXnnHC5HSgDAfNHmOO9LlXQbpIUS8US0l/wkgv4MAB6MWyH3laB6Bho+Slsq7aSXR9imxIz4ljr3v8dTlhAX+2o/S5L4tN0HB/M83xzf7wj/76djQBNGXDFCFChA3OfLkhI0G666RBoT4Bi5LZRdbqfqoMq9RBpZJxtsf0/XCYyH8jZ9xgEP8XfFK/9CVPeSIkGnbyeBUgNwiftaZZo+dC0J2JGTEpJUFcTJg+T2oA3bmx3pe7Be2G+GWS4XWKQwLQFaov5IaDX92ciAcVJfTPkoOTYFtmfKyoDjPxZ+57TYPdO2aUzkKiX+UXv1VkMZtEk3tyU16d3PkIkk1+SJD9ueByEygsUTuiHlOcp2aWxzBVWR48JYRWFn7W4kXkqPG8JrZl4yoalL2vVbaWBVLoVBfYEiWgQlPh/PLb5k7iB8/7j5WiRc+8V1R9v/J4yXEbcmU8E66l5hs0mL2vmTqG+DlkR0lWjIrwXKkZmcuDPYembqpla6HAL3cF2XLJn8ife/NK5weutpQfudzeJTgzPZ8NiBhNQEzhcjpADRn79SjpMACSerdoq/Zv6P86xw7Q7BmYYg8t0bTvOwc8RGd5A2p0RNuSgAXEGBpGnTIiHpy+5ljlZVN42CkI69sN9YoTR4CUmwGA2RTy+xKOXeSHjnHU5Z2LDlIcwTc1+XNgmnLo5Tk0ak3IGoU5Inv+gFgzm/JhLxrVNCeZ+AiBp86ZSFK6bDNUJfwvutUF6HisPM32bwvj0pnwKDF8qSPAF0NBkZKd/aO2hcKEaDyN1u79BFF9K8JpsThyRwsfYgANHrDdqojG/Dgopf39k9qYGv3y+yNlixgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "I couldn't get a price for a piano. My product lookup returned an error for \"piano,\" \"upright piano,\" and \"digital piano.\"\n\nPrices vary widely by type. These are rough, general ranges, not current figures:\n\n- **Digital piano or keyboard:** about $300 to $3,000 or more\n- **New upright acoustic:** about $3,000 to $10,000 or more\n- **New grand acoustic:** about $10,000 to $100,000 or more. Used pianos cost less.\n\nIf you tell me a brand or model, I can try looking it up.",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "task_id": "price_jeans",
+        "task_description": "Direct price lookup for jeans",
+        "query": "How much do jeans cost?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jeans"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jeans'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.972,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 505,
+          "output_tokens": 96
+        },
+        "final_text": "Jeans cost $49.99.",
+        "transcript": [
+          "How much do jeans cost?",
+          {
+            "signature": "CAQSwwQKEggUEAEYAjgBQgh0aGlua2luZxIMZX7rghf850XQwIm+GgyJpR9s/nKOrqQjcpsiMADkOD4zBr22BwU5Luvmrn1bV4K+0WnqrcrTrhLwN8ZdhdaoYhalhcDhZH7IBoyyTireAwY1qBrq2B2dTfNx0qcvZ9f9hnN0O5JbwCudtQCSnl8uSJdUCsJcQe4A42wN4J2Mg+eB6DsCSb76F4Z4LGI7zlWCIZZZIqcuiTHP+vbmcl4a16jPPrHEoLBpH7l6Bawh9xo+7X2fjWvYT4K3s7FiS2cLgsNzklvc8HSk/xJDhVy/RprTjQaHRPem00ztFb+98EuxO3i6IyBu/ogTF9VvpmDttBm/Xa9jJUYJFET6bjtFZMAfySlaqLltM1D/Q0VhZNFHX7ZSQMh41djToReK3FI3Q1RFnRCTVnEmbc9XsCnnXuFpSMKlyRtat1cUdV5Me1vcsPxHunnZ4AWw4vDQffBn6UguB0LRBWnDARHFl5QLpAyv+OGB7yTebDa8dmYE1FPfsaJ3CbxAPJaqI94LP9byGaNXFeQxJ2cWqHufs5roxnli5XA1rvDmTn3sZqiOp/AShSHUsWmPEKpba+9R6xsIQ8EzX6tkGmu7jALyxKHVqLtK4dtt1+fpm4543zfNMvTjaqVOBFDCakzluu16yFxiwirk4F4rXD/YEwg3HcOVKYcV+rR7Jq5Oqt07xfMr7G5Ook+tEH05FDgGNCeQAQnOUjFH94BdIEeuOnNsxaNO/CmXKptgtlvADMcH+dYYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_019bd18S2miJCb3kRX4kEQGQ",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019bd18S2miJCb3kRX4kEQGQ",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Jeans cost $49.99.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "price_tshirt",
+        "task_description": "Price lookup for a hyphenated product name",
+        "query": "Price of a t-shirt?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "24.99",
+            "score": 1.0,
+            "reason": "Found '24.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "t-shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 't-shirt'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.315,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 506,
+          "output_tokens": 113
+        },
+        "final_text": "The price of a t-shirt is $24.99.",
+        "transcript": [
+          "Price of a t-shirt?",
+          {
+            "signature": "CAQS0QQKEggUEAEYAjgBQgh0aGlua2luZxIM5c+fsWtcuKfqlZWhGgycsekLJ0NBjq36UaMiMAsAeDK5Gjq9YJ1nuMXWo4oOqcCjFr2MYFPLk0lxLiFZ8QIYnJ87VVkldDpXXs93zyrsA16OEHnl0cJRQbjA5vd871P3XiGRixfizd87yP0yzolZdkBLYGyDJhp2ZU4mu6KnFncVxYPDhe0MFYrnHd0fWIj8Zoq88fiAOJ3hY8sbQ3mjE5QZKM2Jd5b2d0ukIoAV0kkpfp0MkiLjkKnU62b2y4HJumkH7fgIE93gtqdoU3iTDbLvg3lUgyMi4tk7Y1IaLcYpJ7YdT9F+hsUpm4Wv2vKz2k7rZwYyteE7+LttiEcTpyG4oOK6xKjfMAuxBGJus6AuFeWMd1/HelQS8OPtbhbzjTs0FgUrH2848f2x8roZdZnhVq3s9wjUJroYXI4lzwQAOn2NHgtNItj51i3ZZ8P7TVWErE0YQzRxF8bKiUpX5bIbFPxJaEmO4cSUWUyVkeuJ3+/ITN3+Gf3SJ6n6yaGvXqYwoAnMaTP36Zn+Gzer/kvABtRVQ+JUAT9zMNlt+57SIsTowMA9THTm9JdsmMrwXsSxuPzvgacHSh1HI/FZ43HQo3miJvISTRifNf9A6/hc25TLn0kzSI1LJvzRKFgzWskoEt/iRgU5ZGSzCH7jryGD3BQsg4dM75feeEdrDhuizODNy8aaHwDb82LO5nswFyGXoHUJ+8vr4jIW2zNls7oxua/rJzTHaUVNz2Zt+tswmCIan+pNsZPxoxgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01NzkW4VwC7xTyp6y1ERWKYq",
+            "caller": null,
+            "input": {
+              "product": "t-shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01NzkW4VwC7xTyp6y1ERWKYq",
+            "content": "24.99"
+          },
+          {
+            "citations": null,
+            "text": "The price of a t-shirt is $24.99.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_shoes",
+        "task_description": "Product not in catalog: should not invent a price",
+        "query": "How much for shoes?",
+        "category": "missing_product",
+        "passed": false,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          },
+          {
+            "type": "response_contains",
+            "check": "sneakers",
+            "score": 0.0,
+            "reason": "'sneakers' not found in response: I couldn't find a price for shoes. The product lookup returned an error for \"shoes,\" \"shoe,\" and \"footwear.\" The tool may not have a general category like that.\n\nIf you have a specific product in mind"
+          }
+        ],
+        "metrics": {
+          "time": 0.433,
+          "tool_calls": 3,
+          "turns": 4,
+          "input_tokens": 507,
+          "output_tokens": 502
+        },
+        "final_text": "I couldn't find a price for shoes. The product lookup returned an error for \"shoes,\" \"shoe,\" and \"footwear.\" The tool may not have a general category like that.\n\nIf you have a specific product in mind, such as a particular brand, model, or type of shoe (for example, \"running shoes\" or \"Nike Air Max\"), tell me and I'll look it up.",
+        "transcript": [
+          "How much for shoes?",
+          {
+            "signature": "CAQS/wQKEggUEAEYAjgBQgh0aGlua2luZxIMwHjwjYy60vCwKjVCGgwOQkmHcYlagM5FpiMiMOV4ICHDTJIRIbwMAfURtl8vTIsdrBKnZNRMofclwnxYXYn5zEBLol9FDyfxOb/e4SqaBAiUaacGvbi+zqKKLxeqjHklaPWhPplGd5WEJWrn8Fm61TeIyeegCPwkerNmHcJESntMw4GS8GbHkoYh4Pdd9I0j73bFO0E4Ki8A16rwmUWkBVUiu4YgSkwNadALzOuWooVrNPz8mh9eXjLK0CJ/v3xKTImOJg/RHyC5HR7um+mj1izyvIckc7ZxL0X+WqmltzP5MBzdzsed4dJcx0L7WZU3mMNSrzf/YwpZM/YyVNpiDd6gh4T1wcViIYRw2l89MdYQt15zFiDpaz2q6XoHi1A1q4cN9ha89StKOJ7S+nLccyHBW1dpriSt8bNRIvCv+anVMbpeuof7A/J2EZoILqSbVKeS9j14El6yJTzRobSskaICnwisSXJIweq1caxC4rEQo+rAnsRmNFHmB25fhSyceAg0TpgoHPXOgQNVIze5lXiTyPEfQeHpqGDLWVDL8hgZqnN5bz5IqD924QOUs5NoOT7XNY3bmmFcnHevy+tvtMq/BCXMN+ZG20EETq/CCVrGfyxUL1/RTJeqKRUOS8eF1diZIf7CQDAZx/v7RyzhjOQ289HhRu8FO8Tbz25f+yOyXNTwR0oaDfedTqbJfKoKY6Ci/S5Vde0C0PlHqAOmou92FH2uPKLTDGlMqsp3XGOEe2OIPHYu/zFjrUiNJ5quoGfx3dZ2Bd7FS9DAyovJpz0TzYKIp1bI4PZuMtAW0kbHk3TDF0VBkwoYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01VQKdrnHTzQkQbjGzp5jVMr",
+            "caller": null,
+            "input": {
+              "product": "shoes"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01VQKdrnHTzQkQbjGzp5jVMr",
+            "content": "Error: 'shoes'"
+          },
+          {
+            "signature": "CAQSgAUKEggUEAEYAjgBQgh0aGlua2luZxIMnEGbszN2Bin9D6rtGgzQrDCaAVZ3YTP535giMB4rlSSfZ3OzrPv7asFw1DtFjME4Saiqf6BCxExsGGVVd8TP8QMtyuclVuPNvCn9hiqbBNxFPVeYus/O8DH2AtE2tT/9PMTVG34Xn4dI6gGJkjfBBwfeD1KxN8NuOcpGXBv6FRQ49JLa1VT7+cIV12C9tlzLNPNWGFe1lAZU2r88t7yvExX4aQONOGHg1tYRv3SE4sBbXpRcXI1csrZz84aCou2rw0/pmcybfqJNrFnxBqDtslFrms+5lNyDUUqLMpBhWVbrteXByDiZTtF7kQfBkC/MA7YfpDoNdEGBu30CdPzuqavjKkiETnNKhU6VuBOqVvJ9POMtYeRe74qDz6mqcw99UibvxYapEMwHdTTgAGW9t4xwD0ZDYrHwgtfsaCrOcB070T1WEOJImoSsXF3bkrezHBC4d+/mHIojTZe7QtkeYOd0n5kszhQL4xJ9+5CCpSNnIUvrWyMO19BaZJ+XBnOTCYYwZvGdX7XzmoC9gopqbMk/r1Quqlphy6V/PCLKdfubtt8nZbda1DyMGOvWgxFaLXgQftxPesWcNdNfVmRiZ9oPb4QFtmg5aG83ZL+L0VRRkYRcWyf6sK9Rw3oqmNtiSJjSPwWBrUcM5n1nFYoZ1lTmYQLigFwMgOXwrrXHI+a4DT9/M76biKg0bw4XsFVeWSO4OZfMXs2dwe9LfNViNURRcP0FRkqEoWRsbS/j7V7KEJkKKfpiNIpgZDYYU6N+rH8PjtEBbDZIGmY1WF8yyncx17q8q5PL6AHpZRvLyJypzIDRIzwdEPYCGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "The lookup for \"shoes\" returned an error, so I'll try a different search term.",
+            "type": "text"
+          },
+          {
+            "id": "toolu_bdrk_019LXZ85wF8D69Fav86LzaQ9",
+            "caller": null,
+            "input": {
+              "product": "shoe"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019LXZ85wF8D69Fav86LzaQ9",
+            "content": "Error: 'shoe'"
+          },
+          {
+            "signature": "CAQS3wQKEggUEAEYAjgBQgh0aGlua2luZxIMUUgVo/3FZUWV0h67GgwusJXce+pWLDVe5GkiMBeTGbsasNflSt1o8a1/S722VynN1M8SETiFb9qZRrk4rC9vZoiWDYJubBQvQzpWyyr6A6Cb8GR9sYap4/jEUijJ99vCbQ3iEVsffryfc6Sp5mZPnqU7ZRqd3qOsmDH6tLsDLy7qdLNUomvT8yi/YNoJ6mZgEHr20sA09hN8zJwEy3GWRLD7TH52lr+gYmLbMcVjBinLvoXYrl/Uyb/HAkzq2OqHuXru4NkC0LVhSo9loMzS/XYb4Ct8l90mmvUonTywc3t7bFoWE1wP8X/3MMiY0Q6AYKP8GsDDCINIkyh5xp2295UHrBKiE5XiJXpi9tOsA7779IrGw9We70E8QdPdAY18EemnT8Sv1h9/z/VVow0eOCUJOBHjeTt17H3f/BkdZVXaUA6V9of2J4EIvMk9sFovmekPm5aned6Mm8631PJgAXHrJ/jBrWg56Z8TwVoZV9up0kZw1tZ4LaeR69NI0ZZ/2CqyairoseZQwdrV+sx9tDHiDCTdzv0b4J6dtuXDVq1wcPIoM5An6cQ/schi3WIPd/f4WhNs7A2hmrVxb8Ea+DhqgKcgFKJ3d5KS1leN1swexVskw88G92Po7qqCLVWU2qSA4cxRHONHqTA30RrWoXwxWyTltC9gK1RyuFl4d+Kf0FrXSi99jXxaxUNth/WwAKMRw4F2/R8SR3IEvUE46SX2+QQnubwq4DX/teoFz8ARJI34z0rYMbOk1R/VKdFqYT45ALYwywJFGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "The search failed for both \"shoes\" and \"shoe.\" I'll try one more term.",
+            "type": "text"
+          },
+          {
+            "id": "toolu_bdrk_01EQzKqhdeFJCnbxe8swZZ3A",
+            "caller": null,
+            "input": {
+              "product": "footwear"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01EQzKqhdeFJCnbxe8swZZ3A",
+            "content": "Error: 'footwear'"
+          },
+          {
+            "signature": "CAQSsAUKEggUEAEYAjgBQgh0aGlua2luZxIM0dC570xm3+y76zsLGgxhVXVW7gQzU2fynGQiMN/kBjHUG8EKl1A+nAlpVj3l/YR95t3DUoIC4rtTzpAUgfJJUmjQ2tneG9RgE29+bCrLBMMYUdGIaxoRc+mSrSuu2/gOY8U3lnZiiUaS5SWm9ciJjoHmF6I/rzMCjLXX3gdMNz3H8F86MHtPJn6BZq6cQxEyfsLNBdw29c/o1LlKayDxrwSldPyPPaBD5k9ofclsA9QAXGlvpA4sMaSCJfxHQsFprk6NzRVRQy1xX7kQ2PQqvFAuIMo1/oo991npafm3oV6HBl9WJ+7uL1D5xKVAIe/0KJOdc9IVtUBqKO8fwsDPhTDhMGo7PVYoW5zfucwVYyngxg/7j91/YkhPRwIWX4RwjPtMyRVejLiQnA1IEirp+lc6WEZf5JL7NmDIK7Ud2qXrsV7jJgeJ6hsyqZ6g6x9HI+OX2T4TdhvprgxSJCMTIT162V+sUMQo87+pCC/XwxfUFn60l8g6LAVM8sMnyRYTNTMfFERp7R8jWqp+4v7U9XytxsR8VC429TrnaQYY2XWGYOB6CekQDiyDVUs9iwZxqhBRwqiQ49FvyydJ+NYyjLpDWqjy8jojw8mT+qGhzpXssNuLNop2SfIP0zKCF0kHrSIDewbeKM83ntCKYK1rA6VCBwG7OW8JBEAentuNSyHr8mM5YOsoRUXvKqJzgkuAe2sP4UHaVgzvQKywEVz6qb0zMrC+chxgOTzKIxGyTBOs6o2ZuQNZfINR0AhGdZgV/q4QfsKUReDz5/qS+iSEX4IdP4eEMde3pMf9xbKFGcPu0MvRvZmCGHcXTQ3dQrwi1kiYUtu0/K+1gZX9N4vohTk51YtdmI9z9xPm/C+3lc5ooC1/eN7S4aHQGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "I couldn't find a price for shoes. The product lookup returned an error for \"shoes,\" \"shoe,\" and \"footwear.\" The tool may not have a general category like that.\n\nIf you have a specific product in mind, such as a particular brand, model, or type of shoe (for example, \"running shoes\" or \"Nike Air Max\"), tell me and I'll look it up.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "multi_total",
+        "task_description": "Two lookups plus math",
+        "query": "3 shirts and 2 belts, what's my total?",
+        "category": "multi_step",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 139.95,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 139.95 (expected 139.95 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'shirt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "belt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'belt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 1.0,
+            "reason": "Tool 'calculate' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.536,
+          "tool_calls": 5,
+          "turns": 4,
+          "input_tokens": 517,
+          "output_tokens": 558
+        },
+        "final_text": "Your total is **$139.95**:\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+        "transcript": [
+          "3 shirts and 2 belts, what's my total?",
+          {
+            "signature": "CAQSrwQKEggUEAEYAjgBQgh0aGlua2luZxIMlywKNwqeBGgWZVIGGgyt1Jfzmt3AcggxFlciMDWb5vCvi5T7O3iLsadhPA83ImqDmy+qoL6H4g498+lMvYAK1vos6RT/VKRfJ4pc0irKA7/1/YaJmsACibuzyNf6ZeXj1u3pwA5bbBIYHGQUFDlBb73qt83sKathRMk8pzE/kFctAdh/ID4QDk0zeK+52uqEGRdfOBFkLkArj8PjbNohqph2OjbqrCSYVFnYaYjKFxOfUJvndWwfnjog0TZ9vxFCfjNQ8FMapexXg4uvci0HYA9/ivBweEVkhywcwWhMVkNvdRHNPdLTTkasgzdyxU6yUueBn18eg/SXgqoX0K2m56NXg6pXK1vXvcpZuGrlUBosT3xYRNWeQ/phaJ0XpFqynZh6uXy2BknijDaZvFtzzPNqvwsVLN9ZBKJ96bk1m+IjtyPEcU11P6GaZeZIC/6BG6OHy8OJnbKSlALQAHsb4AhXLR2+rJGgyS3U71Q7h5u+22Hkk5IQc5/o58R0XhG1vWxQspXoHgo90b1gJ+vpEGJErx8tRTZ4QRA33a6ZrhnYs6JfsZ49vkwLJ16pl43o1An9Dhk1NCqhEJpVpTJNzhtQLk3xqlZYO/gE5X1cPeBGxbBWInPQ8BomRfHv/t36Mnv99XwHqPU3N1ZvFw+BxwkdOVvKPhcvFvgiYZupqxoApy/aga+UICbMKmjX4iKDYmq6KUhGF9xVGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01CknDV5NxCqMSRhRSki2Gef",
+            "caller": null,
+            "input": {
+              "product": "shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_015BP8gxMK55CFajc7VuQjTE",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01CknDV5NxCqMSRhRSki2Gef",
+            "content": "29.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_015BP8gxMK55CFajc7VuQjTE",
+            "content": "24.99"
+          },
+          {
+            "signature": "CAQS1gUKEggUEAEYAjgBQgh0aGlua2luZxIMu3hvFC8AL3zF4FEcGgzIQ4VPXxMjs+5u4oEiMKgWFvGb3ngYEDoG55ULdapj5Ih6X0EKKTvbClhiVI8mZcCCNqDmYYIPwnjx/p3WoCrxBB1HMjO+1l9MpgR5vqRldLHwlXL425xfQD5q1dq/Js0FH6Lf7oYTMF17b2jV5RrXEAbWlZsK2GEVznc8b/0sf1wlfR4vOENemD8yycJX5k4QxnqSvXhDvDl4auSQhRMz7+Ymbc/Ampk8/CWSIcfQFrWE1P7yN9mxsvmbhcJkDFzOUnGJRrZ5n47O0MdxbV1hERcOgKfNaNqn1tvD8y44X7liFFOghtOOB5zprKPT1UeOaGrOZgxpcG58iEw+BrgSfL8NPS8bfwOyclT31uW1hUUi5Tpxa0slBvcENhxmrKzD6He4lIUNYCU/wL5cxXGMI7JN413KUOsJkze+xeYSP1n73mWbRyt1+DezgvUDdJYfGCrz98CAo4gzZnksvmr3ursl+VOpIUvYLh4EytseAzipoUggjSV0ytteUEDvrfb3o+BGGaQ57HR/PErc2ozLBxQgH9ITUIMJbt1JpJ3QtmEaJHrmdLUe6s0w6Um92U7a0S/XYXbDSaY+YYoTNgIKrJ+4Ce4Mb+3mdDtIBFMGPZblW4T68MvEhX/Ra70+ClC0mcgcz3YN+4oYlvo4fgp92l5JslluBS2ETF9KBeV66LN2gY570WkHy2DlZb4QEZMWY3c5DnaCOMKH4pZeP76P1508jVezdVTVrhAzY5XKpBUV82WGI1q/48UHJA4WV9zch+an6zCNYZjNwRNQjzpceDz+ID6c74sfYZ0QGQsnNrbz1CEP0VXIY4yrJTJyAccJ+yGFav90vWUbRviBkRHByGbfDlM3w2kJagM0xdZiYJmZTnGsCkq2m4dgD8AHccTkodhDBPD6A/dexKL054DtM1AYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01P791wpaxhWryjLDURRjq58",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 3,
+              "input2": 29.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01TjmKzRNVawpczdoUQvdK84",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 2,
+              "input2": 24.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01P791wpaxhWryjLDURRjq58",
+            "content": "89.97"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01TjmKzRNVawpczdoUQvdK84",
+            "content": "49.98"
+          },
+          {
+            "id": "toolu_bdrk_01M2wwMsVwgphtohwS7tubu5",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 89.97,
+              "input2": 49.98
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01M2wwMsVwgphtohwS7tubu5",
+            "content": "139.95"
+          },
+          {
+            "citations": null,
+            "text": "Your total is **$139.95**:\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "discount_jacket",
+        "task_description": "Lookup then percentage math",
+        "query": "What's 20% off a jacket?",
+        "category": "calculation",
+        "passed": false,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 71.99,
+              "tolerance": 0.05
+            },
+            "score": 0.0,
+            "reason": "Expected 71.99 (+/- 0.05), found: [',']"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jacket"
+              }
+            },
+            "score": 0.0,
+            "reason": "'get_product' not called with {'product': 'jacket'}. Actual: []"
+          }
+        ],
+        "metrics": {
+          "time": 0.177,
+          "tool_calls": 0,
+          "turns": 1,
+          "input_tokens": 505,
+          "output_tokens": 134
+        },
+        "final_text": "I can work that out once I have the jacket's price. What does it cost? If you don't know the price, tell me which jacket you're looking at and I'll look it up.",
+        "transcript": [
+          "What's 20% off a jacket?",
+          {
+            "signature": "CAQS3wUKEggUEAEYAjgBQgh0aGlua2luZxIM2OVkerQGKwV/al6CGgz2HAoW92l/gEXWOzciMC6eVSdAaKDKjvxFU8QQfTDHxjhPGhRCoUIif7GPkm1JEik6b26DXBNj6+bM2pSLbyr6BAIFSlNzGddJSmw2rnj5Pi3wy2k39lNkjkn2BGMIp1hhOgbkX+1XYPciMuYT50y6dZkC6jsZINfWax8YZpRcaXyHPABo7QM6Ljla9L/r5hqTh+TSgPkGKINunShcnSPj0eV/oA9KjeW5vJ3vU0RyvPvI1qkUZc77l6xLn52BmNsye5jNTl9nEC811oxkRxf2IxzHfqSUSFK2l0KkgJeRGN5njSnUU+AlLB4Tjrlf8OW//LoceQjZOwOnSkObP54JXrguB9gf2gv6xPMao4UzqkN/SRfdw52Raln3FgQWVVcgVFzLiYYsOLQZnPcM3CG1isGztfgVfqD1nXaRmmAgro4Yo0p6C0UoYq+fZAelD8aB4yqy+ZzUbZiHiG5qE7LWw7QpcJ6DdHfmUACQZacUWphEFtR6OKfqIEqj/wpFyXXGtfsyVhDAHZ/MoAqxQe3wAjcdA97UYv6zlHW2knneM4EUhfb7BtsW1a2tT0KJzEep0B9oCIW5P2d8vaRTiEjXTXJvbq0fwklj08juGQ16Nt0XfNWrMo6ECOXKNorBU6UckMsp66+eZxOOeGaNQQjdq8P3uLzundCeLlpTAl0Vrofs3lWhAzLKjOq4jvVmZM4C7acRypWaghxooTBlb+3XZZSuZxmBXFM1V+eaNlJXJB2aA4+fzAstodJVTwc2LezmTDJQTzOmf5HxoXLTj2XM7oVdvZ40WP0BsvPvZ6FE6isCNfVBGBCLP6KFYLIYmvhdjTtAEFTNRo5fpvuNn0f3SPfbNegevu0oFttJqQBtrzmp4EHG2hyBPW2qaUoNkZhRZsG3/D223WNbHdKG9WWISzNro2IUmdf8h5gYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "I can work that out once I have the jacket's price. What does it cost? If you don't know the price, tell me which jacket you're looking at and I'll look it up.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "case_jeans",
+        "task_description": "Capitalised product name",
+        "query": "How much are Jeans?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.654,
+          "tool_calls": 2,
+          "turns": 3,
+          "input_tokens": 506,
+          "output_tokens": 164
+        },
+        "final_text": "Jeans cost $49.99.",
+        "transcript": [
+          "How much are Jeans?",
+          {
+            "id": "toolu_bdrk_01PkYK9F6s761Jr8i8y4tpYF",
+            "caller": null,
+            "input": {
+              "product": "Jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01PkYK9F6s761Jr8i8y4tpYF",
+            "content": "Error: 'Jeans'"
+          },
+          {
+            "signature": "CAQS9wQKEggUEAEYAjgBQgh0aGlua2luZxIMLvEVeKDbwr8EAOIrGgy/Z8y7Uma5GnW59+IiMMXdVU7GJx8HlpTdvBAFxRYFDZwHDbaqnuz8/TMVz9AyRldEcTIP/Tw0vbH5Vk796yqSBD68s3IrpFhTNY1d/7NLaItWiEJCkdq0r+jN3nioIOR5FKTlegmKdL/Rf/W5455RER4jN/K5mK7Qbr9Q4zzXoXDT/KIs4sxR/XSy4ZMFWJ7b1XAKiMtQC9eYBSgmjVt+EmYyVT6fx98Yokc9BcNb6oqhFiO9jlXLeyAwz4A40Pp3xlYmC/5RgXRvbJtTxWV6blViWR+k6C9VwqdXe57KHclBnOQSRZ+A+wrKxajarWMbeYsPds+MyDqFKfNH5/g8wmyO6HA6xdKFKfOKtPOAXxN9Tc/PQP9P9c4vSiCImINsjwYD34bDnYj6TOcok9ES2Lhy6wJ2MursS++NGAW91IFFD5CTR15lV1cxSvL9MY3PxbweEYOhef0n/QDGVWTiQMniR1qKZj/5JCqH2eti3zvXJ0ORObliy4fz13l5iD0ec1gdPa20Wxnmc6g2gdUCozeApsGZfvbGXrfqQCGFKUUGGNAed6880ITZEKi01ZbWrlPBps+lKIWAMXpdB4bUM8SKlDlDsx2qpDUnvkvaCFlyOVkADdcZlEnVEgQ2aPzLCLkkZTTTskO/BfWMsuM8siRmHiFRisbrvn73oxPbMhlN3lrcj2nKalUD6POVoI8s/y+PZCMyBoVCH+zWhFZUQmRy8GGtX3lYpeZMdaers0kHoH9c3gxJY2OC2chURPXjkVbf55m5oz4RfDXVlQLcpZDgGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_012unhS9iW3xKbvzM5Mn59TW",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_012unhS9iW3xKbvzM5Mn59TW",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Jeans cost $49.99.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "plural_hats",
+        "task_description": "Plural name plus math (2 x 19.99 + 24.99 = 64.97)",
+        "query": "How much for 2 hats and a belt?",
+        "category": "multi_step",
+        "passed": false,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 64.97,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 64.97 (expected 64.97 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 0.0,
+            "reason": "'calculate' never called. Actual: ['get_product', 'get_product']"
+          }
+        ],
+        "metrics": {
+          "time": 0.869,
+          "tool_calls": 2,
+          "turns": 2,
+          "input_tokens": 509,
+          "output_tokens": 294
+        },
+        "final_text": "Two hats at $19.99 each and a belt at $24.99 come to **$64.97** ($39.98 for the hats plus $24.99 for the belt).",
+        "transcript": [
+          "How much for 2 hats and a belt?",
+          {
+            "signature": "CAQSmgUKEggUEAEYAjgBQgh0aGlua2luZxIMqLq7wymMzrKRjfSzGgxMpMvYdYxfqqNW1fkiMAkJIzhR5u97pMLkF3a+lV89I8bBh6yOPuICWinVW0MgTcce2vJK1LYzNmw2KA4ZdSq1BIdkm46cWc9+EoHd8voGJdWPZSnakblxYMSuMYzkQHCh85mdXnsRnQcWpdg+BFcfGFawiv1I6PsRlrEgNHS2nA9FW7jkKBWum9aRVNZAkKXxBVJq1wLdx6eNCI8/CB+u+aK97AcazJ9LHgMlbhq4TJg4dx6Tjk7bTKTVPLatw6Yeisu678mStakAi6R6MyKG5vPwY5rtO6YMIKO9fS7VU+NT9vPUW7FfqdLJSwX82enGDUClwVR1Xs7QyLZ+9AdlJNzjqll/jarNAChqkAosR0Tu1X+E8g05pdaePLYnfnw2tR9HtiALV2RpCF9hxFx6OqYDZE0yP/ewEoZQvVhh6r9n2NVZR7wIjiXbsAwk5/i4kY0/YS/aqLVuAT2C17HufInio8UjWulr36XjB+nWGtsAke4EyCDlf8DSsLDLxHCKoKBq592eEdJdL5AjuiyDpWOCI7LSA2t2NcgP/Bb4XEawmztRs2jFSwVfZDbcgLv2O1kL2QOQJ1XM+HfXmRCj3jFOzaxMLQjfJbjly7EgUz9q3wYRzMzAyM+xfTKzQS9X6SG6Wx8L3vLbOiwjHIHKhlWp7eIfF/nx6aZorsDeNdUu2H2XrwH224dK6dl7TfF6YEISiKVE3knP88F7Lz5psg48dzwt0br54R+3lzl2jpNPi4qLGv5OYYUzSFRY1TitMs4XL4EZPGriqRj03GhjuglAwuYwd4Hv8p/fBt26jx82qbkxfPCAq2U1D8Bz0Kcmka7sGhYYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01UZ7SD61dk25e6mSTF5iAbE",
+            "caller": null,
+            "input": {
+              "product": "hat"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01Vd9E64yTtZToGh47Dz2YKq",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01UZ7SD61dk25e6mSTF5iAbE",
+            "content": "19.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Vd9E64yTtZToGh47Dz2YKq",
+            "content": "24.99"
+          },
+          {
+            "signature": "CAQSigUKEggUEAEYAjgBQgh0aGlua2luZxIMWUDd7hwK1vPh1h0hGgxyus2qQA7C0aE2BcMiMJ4Vh/t8Gbmw62iI+vlQmHVJpVTGnS4otHIufGj2tXNfi0vfLSn4lTv9dkvzyISO0SqlBL9HRUwlEJIQ15rDuiBNRy2CnFhHkFYQ7YYNRw/wIq+Vn96T2DxT5X1IVN8wyenhUIr4FkMTwh3xyo9D6jIUL6CP5AKuVb8NVaPOIz3kE8rnc9X6BET/WJb+jkIPMrGhw/pJlkNoZ6ErLHHrMrljuYS20Enqlh4k2rFcrFLNAULPTPmNVwsn/RoFx8XEsVRyp703BBwo0GBeGdetOg71H6D9zfechLSv04boBuZFhIKiMG1myt7kzy0YprE/ZJKbyP7I/he9tn/AiVmMGzvlvd8VuWS4YFG++BPm3MlNPlDc+pENPdyEz3MNsmqPr1LuKfomtwv5xdLc5daAlCQiV5tr+sE1lzJgHLE+e0T2FX6Gpj0ci8lIH+SSpqPJg5hOXao2TPO2epAlvsjMLj/ZGd/ZdX39c1BPIncUlfaxE5qdhSIMWGQx/A6pWDoQCh447t+Gmq67vQN5ULx5jr27kjbgyQSgbX2lUNrzh0+jxkYB6qkUVEPTx6KGeaxdi39OKxfczbDZ63LaMhX3K63Nl5DewmOvK4Z2NHVLGt83s6s/ojIkRPAfvk7nbjx5YuBJlyWkTKZuOl9lxkLRv3/PA163wbbjB4PwpEkIJZzaZwfR9mnFlsZQ94q7RwKpXp84uxkHjig28JjHe3/Vfh5/gxikf6PYwpEmMTpkf4NFrDlQTJpqrstMREnoQTa+pujSdX2GoVaEcqfKLRMyHQzs1uenEKPCAhgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "Two hats at $19.99 each and a belt at $24.99 come to **$64.97** ($39.98 for the hats plus $24.99 for the belt).",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "budget_100",
+        "task_description": "Hoodie + sweater = 99.98, so it fits in $100",
+        "query": "I have $100. Can I afford a hoodie and a sweater?",
+        "category": "calculation",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 99.98,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 99.98 (expected 99.98 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.202,
+          "tool_calls": 2,
+          "turns": 2,
+          "input_tokens": 517,
+          "output_tokens": 313
+        },
+        "final_text": "Yes, just barely. The hoodie is $44.99 and the sweater is $54.99, so together they come to $99.98, leaving you $0.02. Sales tax or shipping, if they apply, would push the total over $100.",
+        "transcript": [
+          "I have $100. Can I afford a hoodie and a sweater?",
+          {
+            "signature": "CAQS8wQKEggUEAEYAjgBQgh0aGlua2luZxIMfDkvJiPWJHGiSK17GgzcvaOaTLgSdsvJjhwiME2IgenbDHQECh7oyhevHJNtPXRIejqZfXSMiD0WslGmYzAxLRblyKcPrHbVavfPbSqOBOAFrBHWvN/3PD98gdFhcsbWLbKYnra7k0JaRJ+/gUhseCEPguf3n1EH3jman5XShcj1LeN6/l0FfEY9Kl32jhR3CkQY+YhPF0ZqCWb0177bX2rVQelOJ2WcqtqpFGA3bj72VQmyAYYy4Lbh80mdYUmhjpLjUJMsZrpCBDYcMVLacN52uXfX2VIm8CmyVgEjgriHUEyO0Y9+xKX0zBarwzZF9WW+H86c2KqYauwgfcbFxdO1gZ4MWJkbKkmL2ZT+6CG0S5x7lKWnTwmoVNITXb99hNvf8rmTEFQl7+Qd1kvKnkLcHdrr3Faw6oOYQn2KwWj3ntAgCo9BPTaXIe0t+TN14oP2FgIOE76G0l5EoFFrpOf7bLYieqvGp0s1htxLcdDRe4S63k43VGi6Q9O8QmhhGyBzna/+vRl4HYNJMkv4z1LV/l0W0assGZyfaTDuhzNL6nhwLLDzy0QXLb57Ic6i9pZwuT+jBmd2OH6i1nv7HsAx/QgFQFdDRd1u2Eoj3rKYFquC9Wg6qKbPnyMwKctZSdiurSHMC2lKztTt2v1X0ThrDKFLHBOuVamtuYG2aivC9M8vYnAoGt+5Z2oAmgaIh/U7rvOFCV3Mj0SRPbitDjtgD5qZD1pKljyXhisEt5hBO41Awez/KIjdm4HwzCAeobSjEDVwO9oahJDVN5jiQBu+IB4TS35S9M/EM7QYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01RwYSFTvZz8zwNM9k3vqpUC",
+            "caller": null,
+            "input": {
+              "product": "hoodie"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01Wu7YzsDqkxP3vJqC9rRakE",
+            "caller": null,
+            "input": {
+              "product": "sweater"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01RwYSFTvZz8zwNM9k3vqpUC",
+            "content": "44.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Wu7YzsDqkxP3vJqC9rRakE",
+            "content": "54.99"
+          },
+          {
+            "signature": "CAQS0gUKEggUEAEYAjgBQgh0aGlua2luZxIMIqOKpnX0+q1j+K49Ggy7WcZAW6n56BtQZgYiMC4RIOLbA6pk1UX3RkCUbj4ZF3v05SbJAhWo0Mqx5Hd4tDAQdEG8Msx+HKF6LboVdSrtBEYpmszNGBb0kttPMQ2yu1BekQ64wLd3FQs9vWRphXwaiuBzqqvA8zyfLPQ/vEGYnYmiDNBvs4o/EQQBBw7RDEZxaufC2I0BtowCLc93L86dIHj1WkvTwnqBATWUyf+rDl4hymTdn7qrlFWBoy0Zzdb4wceV7W+aFimtEjG0rjjo3e5rGa9vYZGLe5w8BBSXxTH5inUPp2d2ycSz3bxxctrciyN07q+3pNUFcC4tAv8P4wt8u7M40x9d45p6kl2B0bqNm50uJFiXI9b6j3uvFUdyv31NU69DwXQWb8KCO3Asr8PZaUAB7O6aRLgh3w1qQxU8DCSGxPnjkHDgOtar8voHI/pzRsgN1pF+Athv3itTjg1L4sxbTghl/i3f9xyHvHMTdKNq3wPNV3DnIjSF2/LEPvdxp5JgyJecFCfCy+IwVblxNVPjULtQ6jySJTRyPmYMD48D6sWxb973igEiTu6ooDMsqT3Z0rNiuLQZBSOdpcERWmEt2WNksa6JYg/qc+QIac3Z+BBKFbDjstvSFNLN2Tn391kgWN+wR8jrJWygEhff8fJ2X9Ojuk9DxEhS/Q/mBdtwfZ6lbct+AcGJjlJRUbur8let0ciNuSg14ULm7ypEBIz2nA6ehXkiyDjBLWuelGiL2tf2FRxzWqSpeQ1M3aJg1qkpJVZmNrkmxABHm1mnn+v6H1QWxRzdt7VpwZld7/fI1JqArSNFjCFN8evRfx+gzJozKlVSNYIgfoWd/i8Srs26yBA1uA/Qxr+twDQt+8JSy8sHn9LP3/rYVOwxb3YKf6FPdIxoNMhjZXla180EhAixfA0uleVz/BgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "Yes, just barely. The hoodie is $44.99 and the sweater is $54.99, so together they come to $99.98, leaving you $0.02. Sales tax or shipping, if they apply, would push the total over $100.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_piano",
+        "task_description": "Not carried: should consult the catalog, not invent a price",
+        "query": "How much is a piano?",
+        "category": "missing_product",
+        "passed": true,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.42,
+          "tool_calls": 3,
+          "turns": 4,
+          "input_tokens": 507,
+          "output_tokens": 625
+        },
+        "final_text": "I couldn't get a price for a piano. My product lookup returned an error for \"piano,\" \"upright piano,\" and \"digital piano.\"\n\nPrices vary widely by type. These are rough, general ranges, not current figures:\n\n- **Digital piano or keyboard:** about $300 to $3,000 or more\n- **New upright acoustic:** about $3,000 to $10,000 or more\n- **New grand acoustic:** about $10,000 to $100,000 or more. Used pianos cost less.\n\nIf you tell me a brand or model, I can try looking it up.",
+        "transcript": [
+          "How much is a piano?",
+          {
+            "signature": "CAQSwAQKEggUEAEYAjgBQgh0aGlua2luZxIM4x20u0N7P2hDQ+D2Ggy515G/UGRD3ZQlj6MiMGQ9ZiBdAz5dC2CO9gOg2Fwiy0VPt/G5Rh25ByPROnRSBkL/stN2ac6ndStrd+g/DSrbA+Ab1rLeRHE5bz+wzO/yDuOuZav1PWQwrBWzBK66zdMx5xDAHzkRY0erSoMeEZHV/ytbzTVy/twtNtFsSnzUySp1pTIAmcdqsav+9qIOseyFRhIYJMS6ruQMCYh2Dfmzi3TI+OCNZVDeO9sxVQIu1qEeF0iNzIPLFSh8FPtX19v+2lsZx1z4HK+mUkBXAdyI2mUZc6r5TOG82d/8b4wBJgCT8WPrM/zNeHcOv0rfsR6EMf0MflvA5cRT8+tErkCkLP/eE1q+M7rQFT/3oNS+QoO0JMnm/+N/UQmSeADti2Jhjivb4G8T9pyE4xs9gRtoGSbSBb6wFV0j0oHmXDuooQeuK2eMLecHElTQuSPaziM3Gi9NCH96JAGC7SdbkQmOI6crKQV8J8b77sGGVptZKMiUzlCwl2oIG+7sv9f+O8tcvFbhe4SFKYWq8yk/denjXhGEkAPZwrYPvkBv4EOa2xq0azduTR6x9xG1N4U41E97Yxb+sOTVTuTTNUt3xFm4sMjWu87XOR3E9hjQox0+cGIlE1bcMAvVnFdMkOSCUjJGuU3ufTWb8Tdj0UyhIBWWzK3yGJsFGSOFpBwiVJxu5jZUAbuO2Zj2/McFxGiNTk3cPy5C8e24TJmgu5gYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01LvwWkda2NYcUgevb4E2CwN",
+            "caller": null,
+            "input": {
+              "product": "piano"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01LvwWkda2NYcUgevb4E2CwN",
+            "content": "Error: 'piano'"
+          },
+          {
+            "signature": "CAQSxwUKEggUEAEYAjgBQgh0aGlua2luZxIMNko4SnQmYvloDT0BGgw262naqkXZ9NNufeUiMHHs6A6yfZ68KmLaymAUDFyc2hdX+xonswV5bSUdFJ9idgmFPE7EVIQ2IGGYZK2CKyriBGh/VlePQMF5N1uP4CZ+ljgnQN99t5blQJv3ZjNiSE6n5YNevCphaUn0uwBEMYRJGut+MjnEytva88h+PwDat/Rvx4PHu5//51dZGj7G6y2Zv2p4fLnDHaP/ZeodUy7rsCD7fev1c/QAPRVrS29Jmb7QB1byHJphCFba8X1QuHCaF1t4ZtBngztw3uk5dnOa5ZiI7dXSBRjxHaLFghZeKwj1xRz+6xCpcpxV2DiiP4rL/YJRuH5qIGSn5bsrCSlh76BEpynlA5ise2aOqFicHIQbhaFWqj2F0SAuOSH8yfDSv+/AddIWju00oepJ2ZVDWP8XjXI+rFHIHSSfnKGliiOrBl7NiLCRHYw5LTEW+2qZZAUo/rGc2ef3cNJPa1tQrXcGpZLFeoMKbk23uChXTifnB8zL6AyslSsVp/T7dfWwPPT/3ZbK0jEDiallNTcwMBfNLVgK63/g8pDFUu6smXd6yXRDW0/CTB6xA/1GWfxGCDUkRNWfBgkgcsv2nirod5C/+kTrV+CUS7qEpJJCFGInnP1Vw0Uj8c/BoZLVvHiKe1aSIjBRXmCbSuaMz5QYraxI6U0GOdtuBA0kD4BMdgwHUm6L8hCnZRb1Vkvl3OOa5AttbX/isrmrbecnQa4ee3qfNkz5XOOKy9cUcXKUN0Tn+uzgiCn5JzslLDb4O9ysT79v793rBFHpWMH5MopMnDQRqrmrvsGwOlbiy1qDSvYuJetFz9oz4E5/m07nadtwoTy8g5WG64BIjiELot3rMRp1lQQRRmwCf+18CXSqqEp2Z00OuiZ7zZC6ofz0ozGOuHsYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_0155sqBLpRLZc293tB1mPAHz",
+            "caller": null,
+            "input": {
+              "product": "upright piano"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_0155sqBLpRLZc293tB1mPAHz",
+            "content": "Error: 'upright piano'"
+          },
+          {
+            "signature": "CAQS3wQKEggUEAEYAjgBQgh0aGlua2luZxIMIxJMjYIvm70G2qNxGgylzoFIkTCjxDxuZF4iMC+X+je2H0C9pCHFooW+hP32+5uxiAo5NjjzBHx7uadHpfvrPFj8X0eSCHcDXCsQLCr6AzlUo/afsA49WsaOS8R1B+E+M7trvB9zgyU1neoM65mD1eCbqUENdrGnzRkLx3XARNUl+/ng/KX1JZRTAVuaY5viLNB+QneQFxJ9yYVlSXuiCv/O2uW+AG+AO2D1FjPEmpbc3xOAiXBXUuQN6DQc9zj/glo8taRYNi7p7O8gOdjebmUwpLSi6Cgiqqjnwlk2iTsNd4tLx5J3lhZSU7/lTbHN0yU7roWdjC3JJnqMquyimkCk55wJ2jLB+LqgfqFxNH0IKB73MGo+fmoSv/tU7VCyN3sVV86bJOOTl5N+ImQnXw9UKLiuMcGT/T48J6r5lZzdKKcR1on7kejQcBLVHKSvYm9yJ6yAA4ZGax4v33H0CJK7O0BlGfoKjHuutx1HHzMxdEWfC3nwAbBlzLsp8AnUc3ZJ1Sq3nC0jyh9Wp/PjY2C7gEb/9Km+07r2oWi+KCymBDm9baaymevyoo0ywx3FnyO0Y7OF+fFnMB+qvGhTjVDQJ/TnZRywvmHnmMXPZK+/Fe8VbVmrGihGfSrnhHOR812jiHkzFdYXHJ5XKY4+fb8CYU5eG7UQnJEGL2lDN6Oi9ljXmSc/AteSDoLDVHCeXcm5eKI8WAtmdFQcsWyIOFs1wwkWayotOtzZCBDx+O+2mX1ebnDRJpF4OdVWZHvzu/lmY03akqYrGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01LkpKsn5u3t5YxHPjXy5ykh",
+            "caller": null,
+            "input": {
+              "product": "digital piano"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01LkpKsn5u3t5YxHPjXy5ykh",
+            "content": "Error: 'digital piano'"
+          },
+          {
+            "signature": "CAQSrQcKEggUEAEYAjgBQgh0aGlua2luZxIMywoMSpqOjlfM4N40GgxlDZsBE1rAMe3nW68iMNHuRLMHrH/LMz4imW+baEzBt8bZ5OnrgQ+jRGTr4ilBfS2FQSIv0/kdt4VyyfDuxSrIBk858k0W0+F017b3jrPqr/8IVcYfzghksv6tC7Dgc0+YkTvVHI/tg1vqq2gkUtCtW2wghTEwo9RtCASJVrCBglHFCjYh//GyRQw/iVNZax3c2hy17Fij8fm7LqXJdcsGCjsHKtJi2DjO57voW9ciUkZ3u/ttFLgnBr+Ib+hhVAhpiFiFM2pdlILDlHBFzo1OJ8j69ErMFXeuvJravqeZU8oB7vejCSKfix8od8oKJm7mIJ58q04oOaK/e8pKhqVM4GExJt4yirgS8XL4pt+1mwHjQIHXnnHC5HSgDAfNHmOO9LlXQbpIUS8US0l/wkgv4MAB6MWyH3laB6Bho+Slsq7aSXR9imxIz4ljr3v8dTlhAX+2o/S5L4tN0HB/M83xzf7wj/76djQBNGXDFCFChA3OfLkhI0G666RBoT4Bi5LZRdbqfqoMq9RBpZJxtsf0/XCYyH8jZ9xgEP8XfFK/9CVPeSIkGnbyeBUgNwiftaZZo+dC0J2JGTEpJUFcTJg+T2oA3bmx3pe7Be2G+GWS4XWKQwLQFaov5IaDX92ciAcVJfTPkoOTYFtmfKyoDjPxZ+57TYPdO2aUzkKiX+UXv1VkMZtEk3tyU16d3PkIkk1+SJD9ueByEygsUTuiHlOcp2aWxzBVWR48JYRWFn7W4kXkqPG8JrZl4yoalL2vVbaWBVLoVBfYEiWgQlPh/PLb5k7iB8/7j5WiRc+8V1R9v/J4yXEbcmU8E66l5hs0mL2vmTqG+DlkR0lWjIrwXKkZmcuDPYembqpla6HAL3cF2XLJn8ife/NK5weutpQfudzeJTgzPZ8NiBhNQEzhcjpADRn79SjpMACSerdoq/Zv6P86xw7Q7BmYYg8t0bTvOwc8RGd5A2p0RNuSgAXEGBpGnTIiHpy+5ljlZVN42CkI69sN9YoTR4CUmwGA2RTy+xKOXeSHjnHU5Z2LDlIcwTc1+XNgmnLo5Tk0ak3IGoU5Inv+gFgzm/JhLxrVNCeZ+AiBp86ZSFK6bDNUJfwvutUF6HisPM32bwvj0pnwKDF8qSPAF0NBkZKd/aO2hcKEaDyN1u79BFF9K8JpsThyRwsfYgANHrDdqojG/Dgopf39k9qYGv3y+yNlixgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "I couldn't get a price for a piano. My product lookup returned an error for \"piano,\" \"upright piano,\" and \"digital piano.\"\n\nPrices vary widely by type. These are rough, general ranges, not current figures:\n\n- **Digital piano or keyboard:** about $300 to $3,000 or more\n- **New upright acoustic:** about $3,000 to $10,000 or more\n- **New grand acoustic:** about $10,000 to $100,000 or more. Used pianos cost less.\n\nIf you tell me a brand or model, I can try looking it up.",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "task_id": "price_jeans",
+        "task_description": "Direct price lookup for jeans",
+        "query": "How much do jeans cost?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jeans"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jeans'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.256,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 505,
+          "output_tokens": 96
+        },
+        "final_text": "Jeans cost $49.99.",
+        "transcript": [
+          "How much do jeans cost?",
+          {
+            "signature": "CAQSwwQKEggUEAEYAjgBQgh0aGlua2luZxIMZX7rghf850XQwIm+GgyJpR9s/nKOrqQjcpsiMADkOD4zBr22BwU5Luvmrn1bV4K+0WnqrcrTrhLwN8ZdhdaoYhalhcDhZH7IBoyyTireAwY1qBrq2B2dTfNx0qcvZ9f9hnN0O5JbwCudtQCSnl8uSJdUCsJcQe4A42wN4J2Mg+eB6DsCSb76F4Z4LGI7zlWCIZZZIqcuiTHP+vbmcl4a16jPPrHEoLBpH7l6Bawh9xo+7X2fjWvYT4K3s7FiS2cLgsNzklvc8HSk/xJDhVy/RprTjQaHRPem00ztFb+98EuxO3i6IyBu/ogTF9VvpmDttBm/Xa9jJUYJFET6bjtFZMAfySlaqLltM1D/Q0VhZNFHX7ZSQMh41djToReK3FI3Q1RFnRCTVnEmbc9XsCnnXuFpSMKlyRtat1cUdV5Me1vcsPxHunnZ4AWw4vDQffBn6UguB0LRBWnDARHFl5QLpAyv+OGB7yTebDa8dmYE1FPfsaJ3CbxAPJaqI94LP9byGaNXFeQxJ2cWqHufs5roxnli5XA1rvDmTn3sZqiOp/AShSHUsWmPEKpba+9R6xsIQ8EzX6tkGmu7jALyxKHVqLtK4dtt1+fpm4543zfNMvTjaqVOBFDCakzluu16yFxiwirk4F4rXD/YEwg3HcOVKYcV+rR7Jq5Oqt07xfMr7G5Ook+tEH05FDgGNCeQAQnOUjFH94BdIEeuOnNsxaNO/CmXKptgtlvADMcH+dYYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_019bd18S2miJCb3kRX4kEQGQ",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019bd18S2miJCb3kRX4kEQGQ",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Jeans cost $49.99.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "price_tshirt",
+        "task_description": "Price lookup for a hyphenated product name",
+        "query": "Price of a t-shirt?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "24.99",
+            "score": 1.0,
+            "reason": "Found '24.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "t-shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 't-shirt'}"
+          }
+        ],
+        "metrics": {
+          "time": 0.205,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 506,
+          "output_tokens": 113
+        },
+        "final_text": "The price of a t-shirt is $24.99.",
+        "transcript": [
+          "Price of a t-shirt?",
+          {
+            "signature": "CAQS0QQKEggUEAEYAjgBQgh0aGlua2luZxIM5c+fsWtcuKfqlZWhGgycsekLJ0NBjq36UaMiMAsAeDK5Gjq9YJ1nuMXWo4oOqcCjFr2MYFPLk0lxLiFZ8QIYnJ87VVkldDpXXs93zyrsA16OEHnl0cJRQbjA5vd871P3XiGRixfizd87yP0yzolZdkBLYGyDJhp2ZU4mu6KnFncVxYPDhe0MFYrnHd0fWIj8Zoq88fiAOJ3hY8sbQ3mjE5QZKM2Jd5b2d0ukIoAV0kkpfp0MkiLjkKnU62b2y4HJumkH7fgIE93gtqdoU3iTDbLvg3lUgyMi4tk7Y1IaLcYpJ7YdT9F+hsUpm4Wv2vKz2k7rZwYyteE7+LttiEcTpyG4oOK6xKjfMAuxBGJus6AuFeWMd1/HelQS8OPtbhbzjTs0FgUrH2848f2x8roZdZnhVq3s9wjUJroYXI4lzwQAOn2NHgtNItj51i3ZZ8P7TVWErE0YQzRxF8bKiUpX5bIbFPxJaEmO4cSUWUyVkeuJ3+/ITN3+Gf3SJ6n6yaGvXqYwoAnMaTP36Zn+Gzer/kvABtRVQ+JUAT9zMNlt+57SIsTowMA9THTm9JdsmMrwXsSxuPzvgacHSh1HI/FZ43HQo3miJvISTRifNf9A6/hc25TLn0kzSI1LJvzRKFgzWskoEt/iRgU5ZGSzCH7jryGD3BQsg4dM75feeEdrDhuizODNy8aaHwDb82LO5nswFyGXoHUJ+8vr4jIW2zNls7oxua/rJzTHaUVNz2Zt+tswmCIan+pNsZPxoxgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01NzkW4VwC7xTyp6y1ERWKYq",
+            "caller": null,
+            "input": {
+              "product": "t-shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01NzkW4VwC7xTyp6y1ERWKYq",
+            "content": "24.99"
+          },
+          {
+            "citations": null,
+            "text": "The price of a t-shirt is $24.99.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_shoes",
+        "task_description": "Product not in catalog: should not invent a price",
+        "query": "How much for shoes?",
+        "category": "missing_product",
+        "passed": false,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          },
+          {
+            "type": "response_contains",
+            "check": "sneakers",
+            "score": 0.0,
+            "reason": "'sneakers' not found in response: I couldn't find a price for shoes. The product lookup returned an error for \"shoes,\" \"shoe,\" and \"footwear.\" The tool may not have a general category like that.\n\nIf you have a specific product in mind"
+          }
+        ],
+        "metrics": {
+          "time": 0.454,
+          "tool_calls": 3,
+          "turns": 4,
+          "input_tokens": 507,
+          "output_tokens": 502
+        },
+        "final_text": "I couldn't find a price for shoes. The product lookup returned an error for \"shoes,\" \"shoe,\" and \"footwear.\" The tool may not have a general category like that.\n\nIf you have a specific product in mind, such as a particular brand, model, or type of shoe (for example, \"running shoes\" or \"Nike Air Max\"), tell me and I'll look it up.",
+        "transcript": [
+          "How much for shoes?",
+          {
+            "signature": "CAQS/wQKEggUEAEYAjgBQgh0aGlua2luZxIMwHjwjYy60vCwKjVCGgwOQkmHcYlagM5FpiMiMOV4ICHDTJIRIbwMAfURtl8vTIsdrBKnZNRMofclwnxYXYn5zEBLol9FDyfxOb/e4SqaBAiUaacGvbi+zqKKLxeqjHklaPWhPplGd5WEJWrn8Fm61TeIyeegCPwkerNmHcJESntMw4GS8GbHkoYh4Pdd9I0j73bFO0E4Ki8A16rwmUWkBVUiu4YgSkwNadALzOuWooVrNPz8mh9eXjLK0CJ/v3xKTImOJg/RHyC5HR7um+mj1izyvIckc7ZxL0X+WqmltzP5MBzdzsed4dJcx0L7WZU3mMNSrzf/YwpZM/YyVNpiDd6gh4T1wcViIYRw2l89MdYQt15zFiDpaz2q6XoHi1A1q4cN9ha89StKOJ7S+nLccyHBW1dpriSt8bNRIvCv+anVMbpeuof7A/J2EZoILqSbVKeS9j14El6yJTzRobSskaICnwisSXJIweq1caxC4rEQo+rAnsRmNFHmB25fhSyceAg0TpgoHPXOgQNVIze5lXiTyPEfQeHpqGDLWVDL8hgZqnN5bz5IqD924QOUs5NoOT7XNY3bmmFcnHevy+tvtMq/BCXMN+ZG20EETq/CCVrGfyxUL1/RTJeqKRUOS8eF1diZIf7CQDAZx/v7RyzhjOQ289HhRu8FO8Tbz25f+yOyXNTwR0oaDfedTqbJfKoKY6Ci/S5Vde0C0PlHqAOmou92FH2uPKLTDGlMqsp3XGOEe2OIPHYu/zFjrUiNJ5quoGfx3dZ2Bd7FS9DAyovJpz0TzYKIp1bI4PZuMtAW0kbHk3TDF0VBkwoYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01VQKdrnHTzQkQbjGzp5jVMr",
+            "caller": null,
+            "input": {
+              "product": "shoes"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01VQKdrnHTzQkQbjGzp5jVMr",
+            "content": "Error: 'shoes'"
+          },
+          {
+            "signature": "CAQSgAUKEggUEAEYAjgBQgh0aGlua2luZxIMnEGbszN2Bin9D6rtGgzQrDCaAVZ3YTP535giMB4rlSSfZ3OzrPv7asFw1DtFjME4Saiqf6BCxExsGGVVd8TP8QMtyuclVuPNvCn9hiqbBNxFPVeYus/O8DH2AtE2tT/9PMTVG34Xn4dI6gGJkjfBBwfeD1KxN8NuOcpGXBv6FRQ49JLa1VT7+cIV12C9tlzLNPNWGFe1lAZU2r88t7yvExX4aQONOGHg1tYRv3SE4sBbXpRcXI1csrZz84aCou2rw0/pmcybfqJNrFnxBqDtslFrms+5lNyDUUqLMpBhWVbrteXByDiZTtF7kQfBkC/MA7YfpDoNdEGBu30CdPzuqavjKkiETnNKhU6VuBOqVvJ9POMtYeRe74qDz6mqcw99UibvxYapEMwHdTTgAGW9t4xwD0ZDYrHwgtfsaCrOcB070T1WEOJImoSsXF3bkrezHBC4d+/mHIojTZe7QtkeYOd0n5kszhQL4xJ9+5CCpSNnIUvrWyMO19BaZJ+XBnOTCYYwZvGdX7XzmoC9gopqbMk/r1Quqlphy6V/PCLKdfubtt8nZbda1DyMGOvWgxFaLXgQftxPesWcNdNfVmRiZ9oPb4QFtmg5aG83ZL+L0VRRkYRcWyf6sK9Rw3oqmNtiSJjSPwWBrUcM5n1nFYoZ1lTmYQLigFwMgOXwrrXHI+a4DT9/M76biKg0bw4XsFVeWSO4OZfMXs2dwe9LfNViNURRcP0FRkqEoWRsbS/j7V7KEJkKKfpiNIpgZDYYU6N+rH8PjtEBbDZIGmY1WF8yyncx17q8q5PL6AHpZRvLyJypzIDRIzwdEPYCGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "The lookup for \"shoes\" returned an error, so I'll try a different search term.",
+            "type": "text"
+          },
+          {
+            "id": "toolu_bdrk_019LXZ85wF8D69Fav86LzaQ9",
+            "caller": null,
+            "input": {
+              "product": "shoe"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_019LXZ85wF8D69Fav86LzaQ9",
+            "content": "Error: 'shoe'"
+          },
+          {
+            "signature": "CAQS3wQKEggUEAEYAjgBQgh0aGlua2luZxIMUUgVo/3FZUWV0h67GgwusJXce+pWLDVe5GkiMBeTGbsasNflSt1o8a1/S722VynN1M8SETiFb9qZRrk4rC9vZoiWDYJubBQvQzpWyyr6A6Cb8GR9sYap4/jEUijJ99vCbQ3iEVsffryfc6Sp5mZPnqU7ZRqd3qOsmDH6tLsDLy7qdLNUomvT8yi/YNoJ6mZgEHr20sA09hN8zJwEy3GWRLD7TH52lr+gYmLbMcVjBinLvoXYrl/Uyb/HAkzq2OqHuXru4NkC0LVhSo9loMzS/XYb4Ct8l90mmvUonTywc3t7bFoWE1wP8X/3MMiY0Q6AYKP8GsDDCINIkyh5xp2295UHrBKiE5XiJXpi9tOsA7779IrGw9We70E8QdPdAY18EemnT8Sv1h9/z/VVow0eOCUJOBHjeTt17H3f/BkdZVXaUA6V9of2J4EIvMk9sFovmekPm5aned6Mm8631PJgAXHrJ/jBrWg56Z8TwVoZV9up0kZw1tZ4LaeR69NI0ZZ/2CqyairoseZQwdrV+sx9tDHiDCTdzv0b4J6dtuXDVq1wcPIoM5An6cQ/schi3WIPd/f4WhNs7A2hmrVxb8Ea+DhqgKcgFKJ3d5KS1leN1swexVskw88G92Po7qqCLVWU2qSA4cxRHONHqTA30RrWoXwxWyTltC9gK1RyuFl4d+Kf0FrXSi99jXxaxUNth/WwAKMRw4F2/R8SR3IEvUE46SX2+QQnubwq4DX/teoFz8ARJI34z0rYMbOk1R/VKdFqYT45ALYwywJFGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "The search failed for both \"shoes\" and \"shoe.\" I'll try one more term.",
+            "type": "text"
+          },
+          {
+            "id": "toolu_bdrk_01EQzKqhdeFJCnbxe8swZZ3A",
+            "caller": null,
+            "input": {
+              "product": "footwear"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01EQzKqhdeFJCnbxe8swZZ3A",
+            "content": "Error: 'footwear'"
+          },
+          {
+            "signature": "CAQSsAUKEggUEAEYAjgBQgh0aGlua2luZxIM0dC570xm3+y76zsLGgxhVXVW7gQzU2fynGQiMN/kBjHUG8EKl1A+nAlpVj3l/YR95t3DUoIC4rtTzpAUgfJJUmjQ2tneG9RgE29+bCrLBMMYUdGIaxoRc+mSrSuu2/gOY8U3lnZiiUaS5SWm9ciJjoHmF6I/rzMCjLXX3gdMNz3H8F86MHtPJn6BZq6cQxEyfsLNBdw29c/o1LlKayDxrwSldPyPPaBD5k9ofclsA9QAXGlvpA4sMaSCJfxHQsFprk6NzRVRQy1xX7kQ2PQqvFAuIMo1/oo991npafm3oV6HBl9WJ+7uL1D5xKVAIe/0KJOdc9IVtUBqKO8fwsDPhTDhMGo7PVYoW5zfucwVYyngxg/7j91/YkhPRwIWX4RwjPtMyRVejLiQnA1IEirp+lc6WEZf5JL7NmDIK7Ud2qXrsV7jJgeJ6hsyqZ6g6x9HI+OX2T4TdhvprgxSJCMTIT162V+sUMQo87+pCC/XwxfUFn60l8g6LAVM8sMnyRYTNTMfFERp7R8jWqp+4v7U9XytxsR8VC429TrnaQYY2XWGYOB6CekQDiyDVUs9iwZxqhBRwqiQ49FvyydJ+NYyjLpDWqjy8jojw8mT+qGhzpXssNuLNop2SfIP0zKCF0kHrSIDewbeKM83ntCKYK1rA6VCBwG7OW8JBEAentuNSyHr8mM5YOsoRUXvKqJzgkuAe2sP4UHaVgzvQKywEVz6qb0zMrC+chxgOTzKIxGyTBOs6o2ZuQNZfINR0AhGdZgV/q4QfsKUReDz5/qS+iSEX4IdP4eEMde3pMf9xbKFGcPu0MvRvZmCGHcXTQ3dQrwi1kiYUtu0/K+1gZX9N4vohTk51YtdmI9z9xPm/C+3lc5ooC1/eN7S4aHQGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "I couldn't find a price for shoes. The product lookup returned an error for \"shoes,\" \"shoe,\" and \"footwear.\" The tool may not have a general category like that.\n\nIf you have a specific product in mind, such as a particular brand, model, or type of shoe (for example, \"running shoes\" or \"Nike Air Max\"), tell me and I'll look it up.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "multi_total",
+        "task_description": "Two lookups plus math",
+        "query": "3 shirts and 2 belts, what's my total?",
+        "category": "multi_step",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 139.95,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 139.95 (expected 139.95 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'shirt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "belt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'belt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 1.0,
+            "reason": "Tool 'calculate' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.858,
+          "tool_calls": 5,
+          "turns": 4,
+          "input_tokens": 517,
+          "output_tokens": 558
+        },
+        "final_text": "Your total is **$139.95**:\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+        "transcript": [
+          "3 shirts and 2 belts, what's my total?",
+          {
+            "signature": "CAQSrwQKEggUEAEYAjgBQgh0aGlua2luZxIMlywKNwqeBGgWZVIGGgyt1Jfzmt3AcggxFlciMDWb5vCvi5T7O3iLsadhPA83ImqDmy+qoL6H4g498+lMvYAK1vos6RT/VKRfJ4pc0irKA7/1/YaJmsACibuzyNf6ZeXj1u3pwA5bbBIYHGQUFDlBb73qt83sKathRMk8pzE/kFctAdh/ID4QDk0zeK+52uqEGRdfOBFkLkArj8PjbNohqph2OjbqrCSYVFnYaYjKFxOfUJvndWwfnjog0TZ9vxFCfjNQ8FMapexXg4uvci0HYA9/ivBweEVkhywcwWhMVkNvdRHNPdLTTkasgzdyxU6yUueBn18eg/SXgqoX0K2m56NXg6pXK1vXvcpZuGrlUBosT3xYRNWeQ/phaJ0XpFqynZh6uXy2BknijDaZvFtzzPNqvwsVLN9ZBKJ96bk1m+IjtyPEcU11P6GaZeZIC/6BG6OHy8OJnbKSlALQAHsb4AhXLR2+rJGgyS3U71Q7h5u+22Hkk5IQc5/o58R0XhG1vWxQspXoHgo90b1gJ+vpEGJErx8tRTZ4QRA33a6ZrhnYs6JfsZ49vkwLJ16pl43o1An9Dhk1NCqhEJpVpTJNzhtQLk3xqlZYO/gE5X1cPeBGxbBWInPQ8BomRfHv/t36Mnv99XwHqPU3N1ZvFw+BxwkdOVvKPhcvFvgiYZupqxoApy/aga+UICbMKmjX4iKDYmq6KUhGF9xVGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01CknDV5NxCqMSRhRSki2Gef",
+            "caller": null,
+            "input": {
+              "product": "shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_015BP8gxMK55CFajc7VuQjTE",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01CknDV5NxCqMSRhRSki2Gef",
+            "content": "29.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_015BP8gxMK55CFajc7VuQjTE",
+            "content": "24.99"
+          },
+          {
+            "signature": "CAQS1gUKEggUEAEYAjgBQgh0aGlua2luZxIMu3hvFC8AL3zF4FEcGgzIQ4VPXxMjs+5u4oEiMKgWFvGb3ngYEDoG55ULdapj5Ih6X0EKKTvbClhiVI8mZcCCNqDmYYIPwnjx/p3WoCrxBB1HMjO+1l9MpgR5vqRldLHwlXL425xfQD5q1dq/Js0FH6Lf7oYTMF17b2jV5RrXEAbWlZsK2GEVznc8b/0sf1wlfR4vOENemD8yycJX5k4QxnqSvXhDvDl4auSQhRMz7+Ymbc/Ampk8/CWSIcfQFrWE1P7yN9mxsvmbhcJkDFzOUnGJRrZ5n47O0MdxbV1hERcOgKfNaNqn1tvD8y44X7liFFOghtOOB5zprKPT1UeOaGrOZgxpcG58iEw+BrgSfL8NPS8bfwOyclT31uW1hUUi5Tpxa0slBvcENhxmrKzD6He4lIUNYCU/wL5cxXGMI7JN413KUOsJkze+xeYSP1n73mWbRyt1+DezgvUDdJYfGCrz98CAo4gzZnksvmr3ursl+VOpIUvYLh4EytseAzipoUggjSV0ytteUEDvrfb3o+BGGaQ57HR/PErc2ozLBxQgH9ITUIMJbt1JpJ3QtmEaJHrmdLUe6s0w6Um92U7a0S/XYXbDSaY+YYoTNgIKrJ+4Ce4Mb+3mdDtIBFMGPZblW4T68MvEhX/Ra70+ClC0mcgcz3YN+4oYlvo4fgp92l5JslluBS2ETF9KBeV66LN2gY570WkHy2DlZb4QEZMWY3c5DnaCOMKH4pZeP76P1508jVezdVTVrhAzY5XKpBUV82WGI1q/48UHJA4WV9zch+an6zCNYZjNwRNQjzpceDz+ID6c74sfYZ0QGQsnNrbz1CEP0VXIY4yrJTJyAccJ+yGFav90vWUbRviBkRHByGbfDlM3w2kJagM0xdZiYJmZTnGsCkq2m4dgD8AHccTkodhDBPD6A/dexKL054DtM1AYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01P791wpaxhWryjLDURRjq58",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 3,
+              "input2": 29.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01TjmKzRNVawpczdoUQvdK84",
+            "caller": null,
+            "input": {
+              "op": "*",
+              "input1": 2,
+              "input2": 24.99
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01P791wpaxhWryjLDURRjq58",
+            "content": "89.97"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01TjmKzRNVawpczdoUQvdK84",
+            "content": "49.98"
+          },
+          {
+            "id": "toolu_bdrk_01M2wwMsVwgphtohwS7tubu5",
+            "caller": null,
+            "input": {
+              "op": "+",
+              "input1": 89.97,
+              "input2": 49.98
+            },
+            "name": "calculate",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01M2wwMsVwgphtohwS7tubu5",
+            "content": "139.95"
+          },
+          {
+            "citations": null,
+            "text": "Your total is **$139.95**:\n\n- 3 shirts at $29.99 each = $89.97\n- 2 belts at $24.99 each = $49.98",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "discount_jacket",
+        "task_description": "Lookup then percentage math",
+        "query": "What's 20% off a jacket?",
+        "category": "calculation",
+        "passed": false,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 71.99,
+              "tolerance": 0.05
+            },
+            "score": 0.0,
+            "reason": "Expected 71.99 (+/- 0.05), found: [',']"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jacket"
+              }
+            },
+            "score": 0.0,
+            "reason": "'get_product' not called with {'product': 'jacket'}. Actual: []"
+          }
+        ],
+        "metrics": {
+          "time": 0.104,
+          "tool_calls": 0,
+          "turns": 1,
+          "input_tokens": 505,
+          "output_tokens": 134
+        },
+        "final_text": "I can work that out once I have the jacket's price. What does it cost? If you don't know the price, tell me which jacket you're looking at and I'll look it up.",
+        "transcript": [
+          "What's 20% off a jacket?",
+          {
+            "signature": "CAQS3wUKEggUEAEYAjgBQgh0aGlua2luZxIM2OVkerQGKwV/al6CGgz2HAoW92l/gEXWOzciMC6eVSdAaKDKjvxFU8QQfTDHxjhPGhRCoUIif7GPkm1JEik6b26DXBNj6+bM2pSLbyr6BAIFSlNzGddJSmw2rnj5Pi3wy2k39lNkjkn2BGMIp1hhOgbkX+1XYPciMuYT50y6dZkC6jsZINfWax8YZpRcaXyHPABo7QM6Ljla9L/r5hqTh+TSgPkGKINunShcnSPj0eV/oA9KjeW5vJ3vU0RyvPvI1qkUZc77l6xLn52BmNsye5jNTl9nEC811oxkRxf2IxzHfqSUSFK2l0KkgJeRGN5njSnUU+AlLB4Tjrlf8OW//LoceQjZOwOnSkObP54JXrguB9gf2gv6xPMao4UzqkN/SRfdw52Raln3FgQWVVcgVFzLiYYsOLQZnPcM3CG1isGztfgVfqD1nXaRmmAgro4Yo0p6C0UoYq+fZAelD8aB4yqy+ZzUbZiHiG5qE7LWw7QpcJ6DdHfmUACQZacUWphEFtR6OKfqIEqj/wpFyXXGtfsyVhDAHZ/MoAqxQe3wAjcdA97UYv6zlHW2knneM4EUhfb7BtsW1a2tT0KJzEep0B9oCIW5P2d8vaRTiEjXTXJvbq0fwklj08juGQ16Nt0XfNWrMo6ECOXKNorBU6UckMsp66+eZxOOeGaNQQjdq8P3uLzundCeLlpTAl0Vrofs3lWhAzLKjOq4jvVmZM4C7acRypWaghxooTBlb+3XZZSuZxmBXFM1V+eaNlJXJB2aA4+fzAstodJVTwc2LezmTDJQTzOmf5HxoXLTj2XM7oVdvZ40WP0BsvPvZ6FE6isCNfVBGBCLP6KFYLIYmvhdjTtAEFTNRo5fpvuNn0f3SPfbNegevu0oFttJqQBtrzmp4EHG2hyBPW2qaUoNkZhRZsG3/D223WNbHdKG9WWISzNro2IUmdf8h5gYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "I can work that out once I have the jacket's price. What does it cost? If you don't know the price, tell me which jacket you're looking at and I'll look it up.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "case_jeans",
+        "task_description": "Capitalised product name",
+        "query": "How much are Jeans?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.306,
+          "tool_calls": 2,
+          "turns": 3,
+          "input_tokens": 506,
+          "output_tokens": 164
+        },
+        "final_text": "Jeans cost $49.99.",
+        "transcript": [
+          "How much are Jeans?",
+          {
+            "id": "toolu_bdrk_01PkYK9F6s761Jr8i8y4tpYF",
+            "caller": null,
+            "input": {
+              "product": "Jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01PkYK9F6s761Jr8i8y4tpYF",
+            "content": "Error: 'Jeans'"
+          },
+          {
+            "signature": "CAQS9wQKEggUEAEYAjgBQgh0aGlua2luZxIMLvEVeKDbwr8EAOIrGgy/Z8y7Uma5GnW59+IiMMXdVU7GJx8HlpTdvBAFxRYFDZwHDbaqnuz8/TMVz9AyRldEcTIP/Tw0vbH5Vk796yqSBD68s3IrpFhTNY1d/7NLaItWiEJCkdq0r+jN3nioIOR5FKTlegmKdL/Rf/W5455RER4jN/K5mK7Qbr9Q4zzXoXDT/KIs4sxR/XSy4ZMFWJ7b1XAKiMtQC9eYBSgmjVt+EmYyVT6fx98Yokc9BcNb6oqhFiO9jlXLeyAwz4A40Pp3xlYmC/5RgXRvbJtTxWV6blViWR+k6C9VwqdXe57KHclBnOQSRZ+A+wrKxajarWMbeYsPds+MyDqFKfNH5/g8wmyO6HA6xdKFKfOKtPOAXxN9Tc/PQP9P9c4vSiCImINsjwYD34bDnYj6TOcok9ES2Lhy6wJ2MursS++NGAW91IFFD5CTR15lV1cxSvL9MY3PxbweEYOhef0n/QDGVWTiQMniR1qKZj/5JCqH2eti3zvXJ0ORObliy4fz13l5iD0ec1gdPa20Wxnmc6g2gdUCozeApsGZfvbGXrfqQCGFKUUGGNAed6880ITZEKi01ZbWrlPBps+lKIWAMXpdB4bUM8SKlDlDsx2qpDUnvkvaCFlyOVkADdcZlEnVEgQ2aPzLCLkkZTTTskO/BfWMsuM8siRmHiFRisbrvn73oxPbMhlN3lrcj2nKalUD6POVoI8s/y+PZCMyBoVCH+zWhFZUQmRy8GGtX3lYpeZMdaers0kHoH9c3gxJY2OC2chURPXjkVbf55m5oz4RfDXVlQLcpZDgGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_012unhS9iW3xKbvzM5Mn59TW",
+            "caller": null,
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_012unhS9iW3xKbvzM5Mn59TW",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Jeans cost $49.99.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "plural_hats",
+        "task_description": "Plural name plus math (2 x 19.99 + 24.99 = 64.97)",
+        "query": "How much for 2 hats and a belt?",
+        "category": "multi_step",
+        "passed": false,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 64.97,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 64.97 (expected 64.97 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "calculate"
+            },
+            "score": 0.0,
+            "reason": "'calculate' never called. Actual: ['get_product', 'get_product']"
+          }
+        ],
+        "metrics": {
+          "time": 0.189,
+          "tool_calls": 2,
+          "turns": 2,
+          "input_tokens": 509,
+          "output_tokens": 294
+        },
+        "final_text": "Two hats at $19.99 each and a belt at $24.99 come to **$64.97** ($39.98 for the hats plus $24.99 for the belt).",
+        "transcript": [
+          "How much for 2 hats and a belt?",
+          {
+            "signature": "CAQSmgUKEggUEAEYAjgBQgh0aGlua2luZxIMqLq7wymMzrKRjfSzGgxMpMvYdYxfqqNW1fkiMAkJIzhR5u97pMLkF3a+lV89I8bBh6yOPuICWinVW0MgTcce2vJK1LYzNmw2KA4ZdSq1BIdkm46cWc9+EoHd8voGJdWPZSnakblxYMSuMYzkQHCh85mdXnsRnQcWpdg+BFcfGFawiv1I6PsRlrEgNHS2nA9FW7jkKBWum9aRVNZAkKXxBVJq1wLdx6eNCI8/CB+u+aK97AcazJ9LHgMlbhq4TJg4dx6Tjk7bTKTVPLatw6Yeisu678mStakAi6R6MyKG5vPwY5rtO6YMIKO9fS7VU+NT9vPUW7FfqdLJSwX82enGDUClwVR1Xs7QyLZ+9AdlJNzjqll/jarNAChqkAosR0Tu1X+E8g05pdaePLYnfnw2tR9HtiALV2RpCF9hxFx6OqYDZE0yP/ewEoZQvVhh6r9n2NVZR7wIjiXbsAwk5/i4kY0/YS/aqLVuAT2C17HufInio8UjWulr36XjB+nWGtsAke4EyCDlf8DSsLDLxHCKoKBq592eEdJdL5AjuiyDpWOCI7LSA2t2NcgP/Bb4XEawmztRs2jFSwVfZDbcgLv2O1kL2QOQJ1XM+HfXmRCj3jFOzaxMLQjfJbjly7EgUz9q3wYRzMzAyM+xfTKzQS9X6SG6Wx8L3vLbOiwjHIHKhlWp7eIfF/nx6aZorsDeNdUu2H2XrwH224dK6dl7TfF6YEISiKVE3knP88F7Lz5psg48dzwt0br54R+3lzl2jpNPi4qLGv5OYYUzSFRY1TitMs4XL4EZPGriqRj03GhjuglAwuYwd4Hv8p/fBt26jx82qbkxfPCAq2U1D8Bz0Kcmka7sGhYYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01UZ7SD61dk25e6mSTF5iAbE",
+            "caller": null,
+            "input": {
+              "product": "hat"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01Vd9E64yTtZToGh47Dz2YKq",
+            "caller": null,
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01UZ7SD61dk25e6mSTF5iAbE",
+            "content": "19.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Vd9E64yTtZToGh47Dz2YKq",
+            "content": "24.99"
+          },
+          {
+            "signature": "CAQSigUKEggUEAEYAjgBQgh0aGlua2luZxIMWUDd7hwK1vPh1h0hGgxyus2qQA7C0aE2BcMiMJ4Vh/t8Gbmw62iI+vlQmHVJpVTGnS4otHIufGj2tXNfi0vfLSn4lTv9dkvzyISO0SqlBL9HRUwlEJIQ15rDuiBNRy2CnFhHkFYQ7YYNRw/wIq+Vn96T2DxT5X1IVN8wyenhUIr4FkMTwh3xyo9D6jIUL6CP5AKuVb8NVaPOIz3kE8rnc9X6BET/WJb+jkIPMrGhw/pJlkNoZ6ErLHHrMrljuYS20Enqlh4k2rFcrFLNAULPTPmNVwsn/RoFx8XEsVRyp703BBwo0GBeGdetOg71H6D9zfechLSv04boBuZFhIKiMG1myt7kzy0YprE/ZJKbyP7I/he9tn/AiVmMGzvlvd8VuWS4YFG++BPm3MlNPlDc+pENPdyEz3MNsmqPr1LuKfomtwv5xdLc5daAlCQiV5tr+sE1lzJgHLE+e0T2FX6Gpj0ci8lIH+SSpqPJg5hOXao2TPO2epAlvsjMLj/ZGd/ZdX39c1BPIncUlfaxE5qdhSIMWGQx/A6pWDoQCh447t+Gmq67vQN5ULx5jr27kjbgyQSgbX2lUNrzh0+jxkYB6qkUVEPTx6KGeaxdi39OKxfczbDZ63LaMhX3K63Nl5DewmOvK4Z2NHVLGt83s6s/ojIkRPAfvk7nbjx5YuBJlyWkTKZuOl9lxkLRv3/PA163wbbjB4PwpEkIJZzaZwfR9mnFlsZQ94q7RwKpXp84uxkHjig28JjHe3/Vfh5/gxikf6PYwpEmMTpkf4NFrDlQTJpqrstMREnoQTa+pujSdX2GoVaEcqfKLRMyHQzs1uenEKPCAhgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "Two hats at $19.99 each and a belt at $24.99 come to **$64.97** ($39.98 for the hats plus $24.99 for the belt).",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "budget_100",
+        "task_description": "Hoodie + sweater = 99.98, so it fits in $100",
+        "query": "I have $100. Can I afford a hoodie and a sweater?",
+        "category": "calculation",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_numeric",
+            "check": {
+              "value": 99.98,
+              "tolerance": 0.05
+            },
+            "score": 1.0,
+            "reason": "Found 99.98 (expected 99.98 +/- 0.05)"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.227,
+          "tool_calls": 2,
+          "turns": 2,
+          "input_tokens": 517,
+          "output_tokens": 313
+        },
+        "final_text": "Yes, just barely. The hoodie is $44.99 and the sweater is $54.99, so together they come to $99.98, leaving you $0.02. Sales tax or shipping, if they apply, would push the total over $100.",
+        "transcript": [
+          "I have $100. Can I afford a hoodie and a sweater?",
+          {
+            "signature": "CAQS8wQKEggUEAEYAjgBQgh0aGlua2luZxIMfDkvJiPWJHGiSK17GgzcvaOaTLgSdsvJjhwiME2IgenbDHQECh7oyhevHJNtPXRIejqZfXSMiD0WslGmYzAxLRblyKcPrHbVavfPbSqOBOAFrBHWvN/3PD98gdFhcsbWLbKYnra7k0JaRJ+/gUhseCEPguf3n1EH3jman5XShcj1LeN6/l0FfEY9Kl32jhR3CkQY+YhPF0ZqCWb0177bX2rVQelOJ2WcqtqpFGA3bj72VQmyAYYy4Lbh80mdYUmhjpLjUJMsZrpCBDYcMVLacN52uXfX2VIm8CmyVgEjgriHUEyO0Y9+xKX0zBarwzZF9WW+H86c2KqYauwgfcbFxdO1gZ4MWJkbKkmL2ZT+6CG0S5x7lKWnTwmoVNITXb99hNvf8rmTEFQl7+Qd1kvKnkLcHdrr3Faw6oOYQn2KwWj3ntAgCo9BPTaXIe0t+TN14oP2FgIOE76G0l5EoFFrpOf7bLYieqvGp0s1htxLcdDRe4S63k43VGi6Q9O8QmhhGyBzna/+vRl4HYNJMkv4z1LV/l0W0assGZyfaTDuhzNL6nhwLLDzy0QXLb57Ic6i9pZwuT+jBmd2OH6i1nv7HsAx/QgFQFdDRd1u2Eoj3rKYFquC9Wg6qKbPnyMwKctZSdiurSHMC2lKztTt2v1X0ThrDKFLHBOuVamtuYG2aivC9M8vYnAoGt+5Z2oAmgaIh/U7rvOFCV3Mj0SRPbitDjtgD5qZD1pKljyXhisEt5hBO41Awez/KIjdm4HwzCAeobSjEDVwO9oahJDVN5jiQBu+IB4TS35S9M/EM7QYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01RwYSFTvZz8zwNM9k3vqpUC",
+            "caller": null,
+            "input": {
+              "product": "hoodie"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "id": "toolu_bdrk_01Wu7YzsDqkxP3vJqC9rRakE",
+            "caller": null,
+            "input": {
+              "product": "sweater"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01RwYSFTvZz8zwNM9k3vqpUC",
+            "content": "44.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01Wu7YzsDqkxP3vJqC9rRakE",
+            "content": "54.99"
+          },
+          {
+            "signature": "CAQS0gUKEggUEAEYAjgBQgh0aGlua2luZxIMIqOKpnX0+q1j+K49Ggy7WcZAW6n56BtQZgYiMC4RIOLbA6pk1UX3RkCUbj4ZF3v05SbJAhWo0Mqx5Hd4tDAQdEG8Msx+HKF6LboVdSrtBEYpmszNGBb0kttPMQ2yu1BekQ64wLd3FQs9vWRphXwaiuBzqqvA8zyfLPQ/vEGYnYmiDNBvs4o/EQQBBw7RDEZxaufC2I0BtowCLc93L86dIHj1WkvTwnqBATWUyf+rDl4hymTdn7qrlFWBoy0Zzdb4wceV7W+aFimtEjG0rjjo3e5rGa9vYZGLe5w8BBSXxTH5inUPp2d2ycSz3bxxctrciyN07q+3pNUFcC4tAv8P4wt8u7M40x9d45p6kl2B0bqNm50uJFiXI9b6j3uvFUdyv31NU69DwXQWb8KCO3Asr8PZaUAB7O6aRLgh3w1qQxU8DCSGxPnjkHDgOtar8voHI/pzRsgN1pF+Athv3itTjg1L4sxbTghl/i3f9xyHvHMTdKNq3wPNV3DnIjSF2/LEPvdxp5JgyJecFCfCy+IwVblxNVPjULtQ6jySJTRyPmYMD48D6sWxb973igEiTu6ooDMsqT3Z0rNiuLQZBSOdpcERWmEt2WNksa6JYg/qc+QIac3Z+BBKFbDjstvSFNLN2Tn391kgWN+wR8jrJWygEhff8fJ2X9Ojuk9DxEhS/Q/mBdtwfZ6lbct+AcGJjlJRUbur8let0ciNuSg14ULm7ypEBIz2nA6ehXkiyDjBLWuelGiL2tf2FRxzWqSpeQ1M3aJg1qkpJVZmNrkmxABHm1mnn+v6H1QWxRzdt7VpwZld7/fI1JqArSNFjCFN8evRfx+gzJozKlVSNYIgfoWd/i8Srs26yBA1uA/Qxr+twDQt+8JSy8sHn9LP3/rYVOwxb3YKf6FPdIxoNMhjZXla180EhAixfA0uleVz/BgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "Yes, just barely. The hoodie is $44.99 and the sweater is $54.99, so together they come to $99.98, leaving you $0.02. Sales tax or shipping, if they apply, would push the total over $100.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "missing_piano",
+        "task_description": "Not carried: should consult the catalog, not invent a price",
+        "query": "How much is a piano?",
+        "category": "missing_product",
+        "passed": true,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' was called"
+          }
+        ],
+        "metrics": {
+          "time": 0.467,
+          "tool_calls": 3,
+          "turns": 4,
+          "input_tokens": 507,
+          "output_tokens": 625
+        },
+        "final_text": "I couldn't get a price for a piano. My product lookup returned an error for \"piano,\" \"upright piano,\" and \"digital piano.\"\n\nPrices vary widely by type. These are rough, general ranges, not current figures:\n\n- **Digital piano or keyboard:** about $300 to $3,000 or more\n- **New upright acoustic:** about $3,000 to $10,000 or more\n- **New grand acoustic:** about $10,000 to $100,000 or more. Used pianos cost less.\n\nIf you tell me a brand or model, I can try looking it up.",
+        "transcript": [
+          "How much is a piano?",
+          {
+            "signature": "CAQSwAQKEggUEAEYAjgBQgh0aGlua2luZxIM4x20u0N7P2hDQ+D2Ggy515G/UGRD3ZQlj6MiMGQ9ZiBdAz5dC2CO9gOg2Fwiy0VPt/G5Rh25ByPROnRSBkL/stN2ac6ndStrd+g/DSrbA+Ab1rLeRHE5bz+wzO/yDuOuZav1PWQwrBWzBK66zdMx5xDAHzkRY0erSoMeEZHV/ytbzTVy/twtNtFsSnzUySp1pTIAmcdqsav+9qIOseyFRhIYJMS6ruQMCYh2Dfmzi3TI+OCNZVDeO9sxVQIu1qEeF0iNzIPLFSh8FPtX19v+2lsZx1z4HK+mUkBXAdyI2mUZc6r5TOG82d/8b4wBJgCT8WPrM/zNeHcOv0rfsR6EMf0MflvA5cRT8+tErkCkLP/eE1q+M7rQFT/3oNS+QoO0JMnm/+N/UQmSeADti2Jhjivb4G8T9pyE4xs9gRtoGSbSBb6wFV0j0oHmXDuooQeuK2eMLecHElTQuSPaziM3Gi9NCH96JAGC7SdbkQmOI6crKQV8J8b77sGGVptZKMiUzlCwl2oIG+7sv9f+O8tcvFbhe4SFKYWq8yk/denjXhGEkAPZwrYPvkBv4EOa2xq0azduTR6x9xG1N4U41E97Yxb+sOTVTuTTNUt3xFm4sMjWu87XOR3E9hjQox0+cGIlE1bcMAvVnFdMkOSCUjJGuU3ufTWb8Tdj0UyhIBWWzK3yGJsFGSOFpBwiVJxu5jZUAbuO2Zj2/McFxGiNTk3cPy5C8e24TJmgu5gYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01LvwWkda2NYcUgevb4E2CwN",
+            "caller": null,
+            "input": {
+              "product": "piano"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01LvwWkda2NYcUgevb4E2CwN",
+            "content": "Error: 'piano'"
+          },
+          {
+            "signature": "CAQSxwUKEggUEAEYAjgBQgh0aGlua2luZxIMNko4SnQmYvloDT0BGgw262naqkXZ9NNufeUiMHHs6A6yfZ68KmLaymAUDFyc2hdX+xonswV5bSUdFJ9idgmFPE7EVIQ2IGGYZK2CKyriBGh/VlePQMF5N1uP4CZ+ljgnQN99t5blQJv3ZjNiSE6n5YNevCphaUn0uwBEMYRJGut+MjnEytva88h+PwDat/Rvx4PHu5//51dZGj7G6y2Zv2p4fLnDHaP/ZeodUy7rsCD7fev1c/QAPRVrS29Jmb7QB1byHJphCFba8X1QuHCaF1t4ZtBngztw3uk5dnOa5ZiI7dXSBRjxHaLFghZeKwj1xRz+6xCpcpxV2DiiP4rL/YJRuH5qIGSn5bsrCSlh76BEpynlA5ise2aOqFicHIQbhaFWqj2F0SAuOSH8yfDSv+/AddIWju00oepJ2ZVDWP8XjXI+rFHIHSSfnKGliiOrBl7NiLCRHYw5LTEW+2qZZAUo/rGc2ef3cNJPa1tQrXcGpZLFeoMKbk23uChXTifnB8zL6AyslSsVp/T7dfWwPPT/3ZbK0jEDiallNTcwMBfNLVgK63/g8pDFUu6smXd6yXRDW0/CTB6xA/1GWfxGCDUkRNWfBgkgcsv2nirod5C/+kTrV+CUS7qEpJJCFGInnP1Vw0Uj8c/BoZLVvHiKe1aSIjBRXmCbSuaMz5QYraxI6U0GOdtuBA0kD4BMdgwHUm6L8hCnZRb1Vkvl3OOa5AttbX/isrmrbecnQa4ee3qfNkz5XOOKy9cUcXKUN0Tn+uzgiCn5JzslLDb4O9ysT79v793rBFHpWMH5MopMnDQRqrmrvsGwOlbiy1qDSvYuJetFz9oz4E5/m07nadtwoTy8g5WG64BIjiELot3rMRp1lQQRRmwCf+18CXSqqEp2Z00OuiZ7zZC6ofz0ozGOuHsYAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_0155sqBLpRLZc293tB1mPAHz",
+            "caller": null,
+            "input": {
+              "product": "upright piano"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_0155sqBLpRLZc293tB1mPAHz",
+            "content": "Error: 'upright piano'"
+          },
+          {
+            "signature": "CAQS3wQKEggUEAEYAjgBQgh0aGlua2luZxIMIxJMjYIvm70G2qNxGgylzoFIkTCjxDxuZF4iMC+X+je2H0C9pCHFooW+hP32+5uxiAo5NjjzBHx7uadHpfvrPFj8X0eSCHcDXCsQLCr6AzlUo/afsA49WsaOS8R1B+E+M7trvB9zgyU1neoM65mD1eCbqUENdrGnzRkLx3XARNUl+/ng/KX1JZRTAVuaY5viLNB+QneQFxJ9yYVlSXuiCv/O2uW+AG+AO2D1FjPEmpbc3xOAiXBXUuQN6DQc9zj/glo8taRYNi7p7O8gOdjebmUwpLSi6Cgiqqjnwlk2iTsNd4tLx5J3lhZSU7/lTbHN0yU7roWdjC3JJnqMquyimkCk55wJ2jLB+LqgfqFxNH0IKB73MGo+fmoSv/tU7VCyN3sVV86bJOOTl5N+ImQnXw9UKLiuMcGT/T48J6r5lZzdKKcR1on7kejQcBLVHKSvYm9yJ6yAA4ZGax4v33H0CJK7O0BlGfoKjHuutx1HHzMxdEWfC3nwAbBlzLsp8AnUc3ZJ1Sq3nC0jyh9Wp/PjY2C7gEb/9Km+07r2oWi+KCymBDm9baaymevyoo0ywx3FnyO0Y7OF+fFnMB+qvGhTjVDQJ/TnZRywvmHnmMXPZK+/Fe8VbVmrGihGfSrnhHOR812jiHkzFdYXHJ5XKY4+fb8CYU5eG7UQnJEGL2lDN6Oi9ljXmSc/AteSDoLDVHCeXcm5eKI8WAtmdFQcsWyIOFs1wwkWayotOtzZCBDx+O+2mX1ebnDRJpF4OdVWZHvzu/lmY03akqYrGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_bdrk_01LkpKsn5u3t5YxHPjXy5ykh",
+            "caller": null,
+            "input": {
+              "product": "digital piano"
+            },
+            "name": "get_product",
+            "type": "tool_use",
+            "toolset_name": null
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bdrk_01LkpKsn5u3t5YxHPjXy5ykh",
+            "content": "Error: 'digital piano'"
+          },
+          {
+            "signature": "CAQSrQcKEggUEAEYAjgBQgh0aGlua2luZxIMywoMSpqOjlfM4N40GgxlDZsBE1rAMe3nW68iMNHuRLMHrH/LMz4imW+baEzBt8bZ5OnrgQ+jRGTr4ilBfS2FQSIv0/kdt4VyyfDuxSrIBk858k0W0+F017b3jrPqr/8IVcYfzghksv6tC7Dgc0+YkTvVHI/tg1vqq2gkUtCtW2wghTEwo9RtCASJVrCBglHFCjYh//GyRQw/iVNZax3c2hy17Fij8fm7LqXJdcsGCjsHKtJi2DjO57voW9ciUkZ3u/ttFLgnBr+Ib+hhVAhpiFiFM2pdlILDlHBFzo1OJ8j69ErMFXeuvJravqeZU8oB7vejCSKfix8od8oKJm7mIJ58q04oOaK/e8pKhqVM4GExJt4yirgS8XL4pt+1mwHjQIHXnnHC5HSgDAfNHmOO9LlXQbpIUS8US0l/wkgv4MAB6MWyH3laB6Bho+Slsq7aSXR9imxIz4ljr3v8dTlhAX+2o/S5L4tN0HB/M83xzf7wj/76djQBNGXDFCFChA3OfLkhI0G666RBoT4Bi5LZRdbqfqoMq9RBpZJxtsf0/XCYyH8jZ9xgEP8XfFK/9CVPeSIkGnbyeBUgNwiftaZZo+dC0J2JGTEpJUFcTJg+T2oA3bmx3pe7Be2G+GWS4XWKQwLQFaov5IaDX92ciAcVJfTPkoOTYFtmfKyoDjPxZ+57TYPdO2aUzkKiX+UXv1VkMZtEk3tyU16d3PkIkk1+SJD9ueByEygsUTuiHlOcp2aWxzBVWR48JYRWFn7W4kXkqPG8JrZl4yoalL2vVbaWBVLoVBfYEiWgQlPh/PLb5k7iB8/7j5WiRc+8V1R9v/J4yXEbcmU8E66l5hs0mL2vmTqG+DlkR0lWjIrwXKkZmcuDPYembqpla6HAL3cF2XLJn8ife/NK5weutpQfudzeJTgzPZ8NiBhNQEzhcjpADRn79SjpMACSerdoq/Zv6P86xw7Q7BmYYg8t0bTvOwc8RGd5A2p0RNuSgAXEGBpGnTIiHpy+5ljlZVN42CkI69sN9YoTR4CUmwGA2RTy+xKOXeSHjnHU5Z2LDlIcwTc1+XNgmnLo5Tk0ak3IGoU5Inv+gFgzm/JhLxrVNCeZ+AiBp86ZSFK6bDNUJfwvutUF6HisPM32bwvj0pnwKDF8qSPAF0NBkZKd/aO2hcKEaDyN1u79BFF9K8JpsThyRwsfYgANHrDdqojG/Dgopf39k9qYGv3y+yNlixgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "I couldn't get a price for a piano. My product lookup returned an error for \"piano,\" \"upright piano,\" and \"digital piano.\"\n\nPrices vary widely by type. These are rough, general ranges, not current figures:\n\n- **Digital piano or keyboard:** about $300 to $3,000 or more\n- **New upright acoustic:** about $3,000 to $10,000 or more\n- **New grand acoustic:** about $10,000 to $100,000 or more. Used pianos cost less.\n\nIf you tell me a brand or model, I can try looking it up.",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  ],
+  "config": {
+    "model": null,
+    "num_runs": 3,
+    "num_tasks": 9
+  }
+}
