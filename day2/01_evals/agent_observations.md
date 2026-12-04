@@ -153,8 +153,8 @@ Goal: fix the boutique agent and prove it with numbers. The original agent cell 
 | capabilities | 0% | 100% | 100% |
 | brand_nike | 0% | 100% | 100% |
 | offtopic_life | 0% | 100% | 100% |
-| recommend_100 | 0% | 0% | 0% (judge error, see below) |
-| **Overall** | **47%** | **87%** | **93%** |
+| recommend_100 | 0% | 0% | 100% (after judge `max_tokens` fix) |
+| **Overall** | **47%** | **87%** | **93%, then 100% after the judge fix** |
 
 ## Agent changes
 
@@ -175,7 +175,7 @@ Goal: fix the boutique agent and prove it with numbers. The original agent cell 
 
 ## Open items
 
-- **recommend_100 still errors in the judge** (`StopIteration`, 3 grader errors per stage). The agent's replies are fine: in-catalog items within $100, sums checked by hand. Likely cause: the judge hits `max_tokens=300` before emitting text. Planned fix: raise it to 1000 and re-run. Not yet run, so 93% is a floor.
+- **recommend_100 judge error: resolved.** The judge hit `max_tokens=300` before emitting text (`StopIteration`). Raising it to 1000 cleared all grader errors; recommend_100 now passes and the stage 4 run scores 100%.
 - Judge verdicts are model calls. Re-run any task scoring 33% or 67% before trusting it.
 - Stages 2 and 3 show no gain on tasks that already passed. Their value is robustness, which the suite only partly tests.
 
