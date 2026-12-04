@@ -134,3 +134,53 @@ Overall: 4/5 (80%) in every run.
 - **B. Fix the agent one change at a time (Part 5).** Order: system prompt, then tool descriptions (list valid product names, allowed operators), then `get_product` normalization and a helpful miss message. Record the score after each change.
 - **C. Re-run the 5-run baseline** and compare per-category pass rates and regressions.
 - **D. Part 6:** implement `grade_llm_judge` and cover "What do you sell?" and the shoes behavior.
+
+---
+
+# Part 5b and 6b: Fixes, Judge Grader and Results
+
+Goal: fix the boutique agent and prove it with numbers. The original agent cell was left untouched as the baseline. All changes live in new notebook cells.
+
+## Result (15 tasks, 3 runs each)
+
+| Task | Baseline | Stage 3 | Stage 4 |
+|---|---|---|---|
+| price_jeans, price_tshirt, multi_total, case_jeans, budget_100, over_budget, multi_discount | 100% | 100% | 100% |
+| discount_jacket | 0% | 100% | 100% |
+| plural_hats | 0% | 100% | 100% |
+| missing_shoes_v2 | 0% | 0% | 100% |
+| missing_piano_v2 | 0% | 100% | 100% |
+| capabilities | 0% | 100% | 100% |
+| brand_nike | 0% | 100% | 100% |
+| offtopic_life | 0% | 100% | 100% |
+| recommend_100 | 0% | 0% | 0% (judge error, see below) |
+| **Overall** | **47%** | **87%** | **93%** |
+
+## Agent changes
+
+| Stage | Change | Why | Impact |
+|---|---|---|---|
+| 1 | System prompt: boutique assistant, always use `get_product`, always use `calculate`, don't leak tool errors | Baseline asked customers for prices and did math itself | Biggest win: fixed discount_jacket, plural_hats, missing_shoes (67% to 100% on the 9-task set) |
+| 2 | Real tool descriptions, operator enum | Originals were just "get_product" and "calculator" | No measurable change (stage 1 was already 100% on that set) |
+| 3 | `get_product` forgives case/plurals/spacing, errors list available products, new `list_products` tool, `calculate` rounds and rejects bad operators | Agent could not discover the catalog and guessed names | Enabled "What do you sell?" and recovery from misses |
+| 4 | One prompt rule: say we don't carry it, then offer the closest catalog item | Agent said "Our shoes are sneakers", presenting a catalog item as the thing asked for | missing_shoes_v2 0% to 100% (87% to 93% overall) |
+
+## Eval changes
+
+- **Harder tasks added** (hats, budget, capitalised name, piano). The original suite scored 80% before any fix.
+- **missing_shoes and missing_piano rewritten as judge-graded `_v2` tasks.** The old shoes check passed on the single word "sneakers". The old piano check required a `get_product` call and penalised a better agent: stage 1's 100% was partly luck, and the drop to 89% at stage 2 was a grader flaw, not an agent regression.
+- **LLM judge grader added** (`judge`), self-tested on 4 known cases before use. It enabled 8 new tasks.
+- **Judge bug fixes.** The judge crashed on thinking blocks (9 of 90 grades errored). Fixed by reading the first text block. The `capabilities` check was loosened because "says the shop sells clothing" was too literal.
+- **`make_agent` factory and `compare` tables** let each stage run side by side without editing the baseline.
+
+## Open items
+
+- **recommend_100 still errors in the judge** (`StopIteration`, 3 grader errors per stage). The agent's replies are fine: in-catalog items within $100, sums checked by hand. Likely cause: the judge hits `max_tokens=300` before emitting text. Planned fix: raise it to 1000 and re-run. Not yet run, so 93% is a floor.
+- Judge verdicts are model calls. Re-run any task scoring 33% or 67% before trusting it.
+- Stages 2 and 3 show no gain on tasks that already passed. Their value is robustness, which the suite only partly tests.
+
+## Lessons
+
+- Fixing the graders mattered as much as fixing the prompt: much of the early score movement came from checks that graded the method, not the answer.
+- A tool-use check can penalise a better agent. Grade the reply's meaning where more than one path is valid.
+- Test the judge on known cases, and check for grader errors before reading any score.
