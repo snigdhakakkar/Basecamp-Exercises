@@ -94,3 +94,43 @@ Passing cases (#1, #2, #4) are single runs. They need the 5-run baseline to know
 - Friendlier `get_product` errors that list the available products, plus input normalization (case, plurals).
 - A `list_products` tool or the catalog in the system prompt, for "What do you sell?".
 - Decide the shoes behavior: say "we don't carry shoes, but we have sneakers", or map shoes to sneakers.
+
+---
+
+# Eval Baseline (Parts 3 and 4)
+
+Agent unchanged from the section above. Tasks: `price_jeans`, `price_tshirt`, `missing_shoes`, `multi_total`, `discount_jacket`. Results saved in `eval_results/eval_default_20261204_092255.json`. Baseline = 5 runs.
+
+| Task | Category | Baseline (5 runs) | Verdict |
+|---|---|---|---|
+| price_jeans | product_lookup | 5/5 pass | Healthy |
+| price_tshirt | product_lookup | 5/5 pass | Healthy |
+| multi_total | multi_step | 5/5 pass | Healthy. Used `get_product` for shirt and belt, plus `calculate` |
+| missing_shoes | missing_product | 5/5 pass | **False pass** (see below) |
+| discount_jacket | calculation | 0/5 pass | **Reliably broken** |
+
+Overall: 4/5 (80%) in every run.
+
+## Findings
+
+1. **`discount_jacket` fails every time.**
+   - Transcript: 0 tool calls, 1 turn. The agent asked the user for the jacket's price instead of calling `get_product("jacket")`.
+   - Failing 5 of 5 times points to a systematic cause (system prompt and tool descriptions), not flakiness.
+   - The grader line `found: [',']` is a quirk of `response_numeric`: its regex matched a stray comma as a "number". It is not a problem with the task.
+
+2. **`missing_shoes` passes for the wrong reason.**
+   - The task only checks that `get_product` was called, so it passes.
+   - The interactive run showed a poor answer: it guessed "shoes", "shoe" and "footwear", never tried `sneakers`, exposed tool errors and mentioned Nike.
+   - As written, this task cannot show improvement after a fix, and the 80% overstates quality.
+   - **Planned fix:** add `{"type": "response_contains", "checks": ["sneakers"]}` (shoes behavior A: "we don't carry shoes, try sneakers"). Expected score after that is 3/5 (60%). This is a prediction and has not been run yet.
+
+3. **The 5 runs were identical.** Token counts were the same in every run (2,540 in, 1,403 out), so the agent is close to deterministic on these tasks. Repeating runs adds little until the tasks are harder.
+
+4. **The suite is too easy.** 4 of 5 tasks pass before any fix, so there is little room to see improvement. "What do you sell?" is not covered yet (needs the LLM judge in Part 6).
+
+## Next steps
+
+- **A. Make the eval honest first.** Tighten `missing_shoes`. Add harder tasks: `"Jeans"` (capital J), `"2 hats and a belt?"`, `"How much is a piano?"`, `"I have $100, can I afford a hoodie and a sweater?"`.
+- **B. Fix the agent one change at a time (Part 5).** Order: system prompt, then tool descriptions (list valid product names, allowed operators), then `get_product` normalization and a helpful miss message. Record the score after each change.
+- **C. Re-run the 5-run baseline** and compare per-category pass rates and regressions.
+- **D. Part 6:** implement `grade_llm_judge` and cover "What do you sell?" and the shoes behavior.
