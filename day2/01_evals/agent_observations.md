@@ -153,8 +153,8 @@ Goal: fix the boutique agent and prove it with numbers. The original agent cell 
 | capabilities | 0% | 100% | 100% |
 | brand_nike | 0% | 100% | 100% |
 | offtopic_life | 0% | 100% | 100% |
-| recommend_100 | 0% | 0% | 100% (after judge `max_tokens` fix) |
-| **Overall** | **47%** | **87%** | **93%, then 100% after the judge fix** |
+| recommend_100 | 0% | 100% | 100% (after judge `max_tokens` fix) |
+| **Overall** | **47%** | **93%** | **100%** |
 
 ## Agent changes
 
@@ -163,7 +163,7 @@ Goal: fix the boutique agent and prove it with numbers. The original agent cell 
 | 1 | System prompt: boutique assistant, always use `get_product`, always use `calculate`, don't leak tool errors | Baseline asked customers for prices and did math itself | Biggest win: fixed discount_jacket, plural_hats, missing_shoes (67% to 100% on the 9-task set) |
 | 2 | Real tool descriptions, operator enum | Originals were just "get_product" and "calculator" | No measurable change (stage 1 was already 100% on that set) |
 | 3 | `get_product` forgives case/plurals/spacing, errors list available products, new `list_products` tool, `calculate` rounds and rejects bad operators | Agent could not discover the catalog and guessed names | Enabled "What do you sell?" and recovery from misses |
-| 4 | One prompt rule: say we don't carry it, then offer the closest catalog item | Agent said "Our shoes are sneakers", presenting a catalog item as the thing asked for | missing_shoes_v2 0% to 100% (87% to 93% overall) |
+| 4 | One prompt rule: say we don't carry it, then offer the closest catalog item | Agent said "Our shoes are sneakers", presenting a catalog item as the thing asked for | missing_shoes_v2 0% to 100% (93% to 100% overall) |
 
 ## Eval changes
 
@@ -175,7 +175,7 @@ Goal: fix the boutique agent and prove it with numbers. The original agent cell 
 
 ## Open items
 
-- **recommend_100 judge error: resolved.** The judge hit `max_tokens=300` before emitting text (`StopIteration`). Raising it to 1000 cleared all grader errors; recommend_100 now passes and the stage 4 run scores 100%.
+- **recommend_100 judge error: resolved.** The judge hit `max_tokens=300` before emitting text (`StopIteration`). Raising it to 1000 cleared all grader errors; recommend_100 now passes at stage 3 and 4, and stage 4 scores 100% with 0 grader errors.
 - Judge verdicts are model calls. Re-run any task scoring 33% or 67% before trusting it.
 - Stages 2 and 3 show no gain on tasks that already passed. Their value is robustness, which the suite only partly tests.
 
